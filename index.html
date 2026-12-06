@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYLIE COSMETIC — Luxury Velvet &amp; Glow Studio</title>
+  <meta name="description" content="Kylie Cosmetic — Ultra-luxury velvet lip butters, peptide glosses, and luminous skin rituals crafted with effortless editorial motion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+  <!-- Luxury Silk Curtain Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__curtain preloader__curtain--top"></div>
+    <div class="preloader__curtain preloader__curtain--bottom"></div>
+    <div class="preloader__center">
+      <div class="preloader__ring"></div>
+      <span class="preloader__brand">KYLIE</span>
+      <span class="preloader__sub">COSMETIC ATELIER</span>
+      <div class="preloader__bar">
+        <div class="preloader__progress" id="preloaderProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Magnetic Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-ring__label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Ambient Floating Rose Glows -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--1"></span>
+    <span class="ambient-orb ambient-orb--2"></span>
+    <span class="ambient-orb ambient-orb--3"></span>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-bar__track">
+      <span>NEW DROP: VELVET SILK &amp; PEPTIDE COLLECTION</span>
+      <span class="dot">&bull;</span>
+      <span>COMPLIMENTARY LUXURY GIFT OVER $75</span>
+      <span class="dot">&bull;</span>
+      <span>100% VEGAN &amp; CRUELTY-FREE FORMULAS</span>
+      <span class="dot">&bull;</span>
+      <span>NEW DROP: VELVET SILK &amp; PEPTIDE COLLECTION</span>
+      <span class="dot">&bull;</span>
+      <span>COMPLIMENTARY LUXURY GIFT OVER $75</span>
+      <span class="dot">&bull;</span>
+      <span>100% VEGAN &amp; CRUELTY-FREE FORMULAS</span>
+    </div>
+  </div>
+
+  <!-- Floating Glass Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <nav class="nav-group nav-group--left" aria-label="Primary Navigation Left">
+        <a href="#new-drops" class="nav-link">New Drops</a>
+        <a href="#bestsellers" class="nav-link">Bestsellers</a>
+        <a href="#shade-studio" class="nav-link">Shade Studio</a>
+      </nav>
+
+      <a href="#hero" class="brand-logo" aria-label="Kylie Cosmetic Home">
+        <span class="brand-logo__main">KYLIE</span>
+        <span class="brand-logo__tag">COSMETIC</span>
+      </a>
+
+      <nav class="nav-group nav-group--right" aria-label="Primary Navigation Right">
+        <a href="#campaign" class="nav-link">Campaign</a>
+        <a href="#ritual" class="nav-link">Glow Ritual</a>
+        <button class="bag-trigger magnetic-btn" id="bagTrigger" type="button" aria-label="Open Shopping Bag">
+          <span class="bag-trigger__text">Bag</span>
+          <span class="bag-trigger__count" id="bagCount">0</span>
+        </button>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#new-drops" class="mobile-drawer__link">New Drops</a>
+      <a href="#bestsellers" class="mobile-drawer__link">Bestsellers</a>
+      <a href="#shade-studio" class="mobile-drawer__link">Shade Studio</a>
+      <a href="#campaign" class="mobile-drawer__link">Campaign</a>
+      <a href="#ritual" class="mobile-drawer__link">Glow Ritual</a>
+      <a href="#vip-club" class="mobile-drawer__link">VIP Drop Club</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal-hero">
+            <span class="pulse-dot"></span>
+            <span>SPRING / SUMMER VELVET EDIT</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-wrap"><span class="line-inner">Velvet</span></span>
+            <span class="line-wrap"><span class="line-inner"><em>Silk</em> &amp; Pure</span></span>
+            <span class="line-wrap"><span class="line-inner">Radiance.</span></span>
+          </h1>
+
+          <p class="hero-subtitle reveal-hero">
+            Weightless high-pigment lip kits, peptide-infused lip butters, and luminous skin veils engineered to melt seamlessly into skin with an effortless editorial finish.
+          </p>
+
+          <div class="hero-actions reveal-hero">
+            <a href="#bestsellers" class="btn btn--primary magnetic-btn" data-cursor="EXPLORE">
+              <span>Explore Collection</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#shade-studio" class="btn btn--ghost magnetic-btn" data-cursor="SHADES">
+              <span>Try Shade Studio</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics reveal-hero">
+            <div class="metric-item">
+              <strong class="counter" data-target="24">0</strong><span class="metric-unit">H</span>
+              <p>Velvet Comfort</p>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong class="counter" data-target="18">0</strong><span class="metric-unit">+</span>
+              <p>Curated Shades</p>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong class="counter" data-target="100">0</strong><span class="metric-unit">%</span>
+              <p>Vegan &amp; Clean</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-3d" id="heroTiltCard">
+            <div class="hero-card-3d__aura"></div>
+            <div class="hero-frame">
+              <img src="images/campaign-collection.jpg" alt="Kylie Cosmetic Luxury Beauty Collection on Marble" class="hero-frame__img parallax-img" />
+              <div class="hero-frame__sheen"></div>
+            </div>
+
+            <!-- Floating Interactive Badges -->
+            <div class="float-badge float-badge--top" data-parallax-speed="0.06">
+              <span class="float-badge__swatch" style="--swatch:#C86D7B;"></span>
+              <div>
+                <small>ICONIC SHADE</small>
+                <strong>Velvet Rose 808</strong>
+              </div>
+            </div>
+
+            <div class="float-badge float-badge--bottom" data-parallax-speed="-0.05">
+              <div class="float-badge__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <small>4.9 / 5 FROM 12K+ REVIEWS</small>
+            </div>
+          </div>
+
+          <!-- Rotating Circular Stamp -->
+          <div class="scroll-stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="scroll-stamp__svg">
+              <defs>
+                <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text>
+                <textPath href="#stampCircle">KYLIE COSMETIC &bull; CLEAN LUXURY &bull; VELVET GLOW &bull;</textPath>
+              </text>
+            </svg>
+            <span class="scroll-stamp__arrow">&darr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC DUAL MARQUEE -->
+    <section class="marquee-band" id="new-drops" aria-label="Brand Highlights">
+      <div class="marquee-row marquee-row--forward">
+        <div class="marquee-track">
+          <span>PEPTIDE LIP BUTTER</span><i>&#10022;</i>
+          <span>MATTE LIP KIT</span><i>&#10022;</i>
+          <span>SILK SKIN VEIL</span><i>&#10022;</i>
+          <span>GLASS SKIN SERUM</span><i>&#10022;</i>
+          <span>ROSE QUARTZ GLOSS</span><i>&#10022;</i>
+          <span>PEPTIDE LIP BUTTER</span><i>&#10022;</i>
+          <span>MATTE LIP KIT</span><i>&#10022;</i>
+          <span>SILK SKIN VEIL</span><i>&#10022;</i>
+          <span>GLASS SKIN SERUM</span><i>&#10022;</i>
+          <span>ROSE QUARTZ GLOSS</span><i>&#10022;</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- BESTSELLERS COLLECTION WITH INTERACTIVE SWATCHES & QUICK ADD -->
+    <section class="section collection-section" id="bestsellers">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-eyebrow">CURATED ICONS</span>
+          <h2 class="section-title">Signature <em>Bestsellers</em></h2>
+          <p class="section-desc">Tap any shade swatch to preview its aura and add directly to your velvet bag.</p>
+        </div>
+
+        <div class="filter-pills" data-reveal="up">
+          <button class="filter-pill is-active" data-filter="all" type="button">All Icons</button>
+          <button class="filter-pill" data-filter="lips" type="button">Lips</button>
+          <button class="filter-pill" data-filter="complexion" type="button">Complexion</button>
+          <button class="filter-pill" data-filter="skin" type="button">Skin Glow</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Product 1 -->
+          <article class="product-card" data-category="lips" data-reveal="up" data-delay="0">
+            <div class="product-card__media" data-cursor="VIEW">
+              <span class="product-badge">BESTSELLER</span>
+              <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
+              <div class="product-card__glow" style="--card-glow:#D87B89;"></div>
+              <img src="images/product-lipbutter.jpg" alt="Peptide Velvet Lip Butter" class="product-card__img" />
+              <div class="product-card__overlay">
+                <button class="quick-add-btn" type="button"
+                  data-id="lip-butter-808"
+                  data-name="Peptide Velvet Lip Butter"
+                  data-price="24"
+                  data-image="images/product-lipbutter.jpg">
+                  + Quick Add &mdash; $24
+                </button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <div class="product-card__top">
+                <h3>Peptide Velvet Lip Butter</h3>
+                <span class="product-price">$24</span>
+              </div>
+              <p class="product-shade-name">Shade: <strong>Velvet Rose 808</strong></p>
+              <div class="swatch-row" role="group" aria-label="Select shade">
+                <button class="swatch is-active" type="button" style="--c:#C86D7B" data-shade="Velvet Rose 808" aria-label="Velvet Rose 808"></button>
+                <button class="swatch" type="button" style="--c:#B35361" data-shade="Candy K" aria-label="Candy K"></button>
+                <button class="swatch" type="button" style="--c:#8E4A4B" data-shade="Dolce Espresso" aria-label="Dolce Espresso"></button>
+                <button class="swatch" type="button" style="--c:#DDA0A7" data-shade="Petal Cloud" aria-label="Petal Cloud"></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card" data-category="complexion" data-reveal="up" data-delay="120">
+            <div class="product-card__media" data-cursor="VIEW">
+              <span class="product-badge product-badge--new">NEW DROP</span>
+              <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
+              <div class="product-card__glow" style="--card-glow:#E89CAB;"></div>
+              <img src="images/product-foundation.jpg" alt="Silk Skin Tint Veil" class="product-card__img" />
+              <div class="product-card__overlay">
+                <button class="quick-add-btn" type="button"
+                  data-id="silk-veil"
+                  data-name="Silk Skin Tint Veil"
+                  data-price="38"
+                  data-image="images/product-foundation.jpg">
+                  + Quick Add &mdash; $38
+                </button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <div class="product-card__top">
+                <h3>Silk Skin Tint Veil</h3>
+                <span class="product-price">$38</span>
+              </div>
+              <p class="product-shade-name">Shade: <strong>Warm Porcelain</strong></p>
+              <div class="swatch-row" role="group" aria-label="Select shade">
+                <button class="swatch is-active" type="button" style="--c:#E9CBB8" data-shade="Warm Porcelain" aria-label="Warm Porcelain"></button>
+                <button class="swatch" type="button" style="--c:#D7A88D" data-shade="Golden Honey" aria-label="Golden Honey"></button>
+                <button class="swatch" type="button" style="--c:#A6725B" data-shade="Caramel Silk" aria-label="Caramel Silk"></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card" data-category="skin" data-reveal="up" data-delay="240">
+            <div class="product-card__media" data-cursor="VIEW">
+              <span class="product-badge">VIRAL FAVORITE</span>
+              <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
+              <div class="product-card__glow" style="--card-glow:#E18A7D;"></div>
+              <img src="images/product-serum.jpg" alt="Rose Quartz Glass Serum" class="product-card__img" />
+              <div class="product-card__overlay">
+                <button class="quick-add-btn" type="button"
+                  data-id="glass-serum"
+                  data-name="Rose Quartz Glass Serum"
+                  data-price="42"
+                  data-image="images/product-serum.jpg">
+                  + Quick Add &mdash; $42
+                </button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <div class="product-card__top">
+                <h3>Rose Quartz Glass Serum</h3>
+                <span class="product-price">$42</span>
+              </div>
+              <p class="product-shade-name">Shade: <strong>Luminous Rose</strong></p>
+              <div class="swatch-row" role="group" aria-label="Select shade">
+                <button class="swatch is-active" type="button" style="--c:#F0C1B6" data-shade="Luminous Rose" aria-label="Luminous Rose"></button>
+                <button class="swatch" type="button" style="--c:#F6DDD5" data-shade="Champagne Dew" aria-label="Champagne Dew"></button>
+                <button class="swatch" type="button" style="--c:#DF9FA7" data-shade="Blush Aura" aria-label="Blush Aura"></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card" data-category="skin" data-reveal="up" data-delay="360">
+            <div class="product-card__media" data-cursor="VIEW">
+              <span class="product-badge product-badge--new">LIMITED EDIT</span>
+              <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
+              <div class="product-card__glow" style="--card-glow:#D4AF9A;"></div>
+              <img src="images/campaign-collection.jpg" alt="Complete Atelier Glow Trio" class="product-card__img" />
+              <div class="product-card__overlay">
+                <button class="quick-add-btn" type="button"
+                  data-id="atelier-trio"
+                  data-name="Complete Atelier Glow Trio"
+                  data-price="88"
+                  data-image="images/campaign-collection.jpg">
+                  + Quick Add &mdash; $88
+                </button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <div class="product-card__top">
+                <h3>Complete Atelier Glow Trio</h3>
+                <span class="product-price">$88</span>
+              </div>
+              <p class="product-shade-name">Shade: <strong>Universal Champagne</strong></p>
+              <div class="swatch-row" role="group" aria-label="Select shade">
+                <button class="swatch is-active" type="button" style="--c:#E5C6B3" data-shade="Universal Champagne" aria-label="Universal Champagne"></button>
+                <button class="swatch" type="button" style="--c:#F4DCE0" data-shade="Pearl Dew" aria-label="Pearl Dew"></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SHADE STUDIO -->
+    <section class="section studio-section" id="shade-studio">
+      <div class="container studio-grid">
+        <div class="studio-visualizer" data-reveal="scale">
+          <div class="studio-orb-stage" id="studioStage" style="--active-shade:#C86D7B; --active-shade-soft:#F6D5DC;">
+            <div class="studio-liquid-blob"></div>
+            <div class="studio-liquid-blob studio-liquid-blob--secondary"></div>
+
+            <div class="lipstick-sculpture">
+              <div class="lipstick-bullet" id="lipstickBullet"></div>
+              <div class="lipstick-collar"></div>
+              <div class="lipstick-base">
+                <span>KYLIE</span>
+              </div>
+            </div>
+
+            <div class="studio-finish-pill" id="studioFinishPill">VELVET MATTE FINISH</div>
+          </div>
+        </div>
+
+        <div class="studio-controls" data-reveal="up">
+          <span class="section-eyebrow">INTERACTIVE SHADE STUDIO</span>
+          <h2 class="section-title">Find Your <em>Signature</em> Tone</h2>
+          <p class="studio-desc" id="studioDesc">
+            A plush, petal-soft dusty rose with neutral undertones that flatters every complexion with zero-feathering precision.
+          </p>
+
+          <div class="studio-shade-list" id="studioShadeList">
+            <button class="studio-shade-btn is-active" type="button"
+              data-name="Velvet Rose 808"
+              data-color="#C86D7B"
+              data-soft="#F6D5DC"
+              data-finish="VELVET MATTE FINISH"
+              data-desc="A plush, petal-soft dusty rose with neutral undertones that flatters every complexion with zero-feathering precision."
+              data-price="32">
+              <span class="studio-shade-btn__dot" style="background:#C86D7B;"></span>
+              <span>Velvet Rose 808</span>
+            </button>
+
+            <button class="studio-shade-btn" type="button"
+              data-name="Candy K Silk"
+              data-color="#B96570"
+              data-soft="#F0C7CC"
+              data-finish="SOFT SATIN MATTE"
+              data-desc="Our iconic warm pinky-nude reimagined in an ultra-whipped cashmere cream formula."
+              data-price="32">
+              <span class="studio-shade-btn__dot" style="background:#B96570;"></span>
+              <span>Candy K Silk</span>
+            </button>
+
+            <button class="studio-shade-btn" type="button"
+              data-name="Crystal Quartz"
+              data-color="#E79CAE"
+              data-soft="#FCE5EC"
+              data-finish="MIRROR PEPTIDE GLOSS"
+              data-desc="Sheer rose-quartz glass shine infused with tri-peptides and hyaluronic spheres for instant plumpness."
+              data-price="24">
+              <span class="studio-shade-btn__dot" style="background:#E79CAE;"></span>
+              <span>Crystal Quartz</span>
+            </button>
+
+            <button class="studio-shade-btn" type="button"
+              data-name="Dolce Espresso"
+              data-color="#7E4246"
+              data-soft="#DFB9BC"
+              data-finish="RICH VELVET CREME"
+              data-desc="Deep roasted cocoa-rose designed for sculpted evening glamour and bold editorial contrast."
+              data-price="32">
+              <span class="studio-shade-btn__dot" style="background:#7E4246;"></span>
+              <span>Dolce Espresso</span>
+            </button>
+
+            <button class="studio-shade-btn" type="button"
+              data-name="Crimson Noir"
+              data-color="#9A263C"
+              data-soft="#EAB8C2"
+              data-finish="HIGH-IMPACT MATTE"
+              data-desc="Blue-toned ruby velvet that brightens the complexion in a single effortless glide."
+              data-price="34">
+              <span class="studio-shade-btn__dot" style="background:#9A263C;"></span>
+              <span>Crimson Noir</span>
+            </button>
+          </div>
+
+          <div class="studio-slider-row">
+            <label for="intensityRange">Pigment Saturation: <strong id="intensityValue">100%</strong></label>
+            <input type="range" id="intensityRange" min="45" max="100" value="100" />
+          </div>
+
+          <div class="studio-cta-row">
+            <button class="btn btn--primary magnetic-btn" id="studioAddBtn" type="button" data-cursor="ADD">
+              <span>Add <em id="studioSelectedName">Velvet Rose 808</em> &mdash; $<span id="studioPrice">32</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL CAMPAIGN SHOWCASE -->
+    <section class="section campaign-section" id="campaign">
+      <div class="container">
+        <div class="campaign-grid">
+          <div class="campaign-media" data-reveal="mask">
+            <img src="images/campaign-collection.jpg" alt="Kylie Cosmetic Studio Editorial Collection" class="campaign-media__img parallax-img" />
+            <div class="campaign-caption">
+              <span>CAMPAIGN 04 // PARIS &amp; CALABASAS</span>
+              <strong>Skin-First Couture Pigments</strong>
+            </div>
+          </div>
+
+          <div class="campaign-story" data-reveal="up">
+            <span class="section-eyebrow">THE ATELIER PHILOSOPHY</span>
+            <h2 class="section-title">Formulated Like Skincare. <em>Worn Like Silk.</em></h2>
+            <p class="campaign-lead">
+              Every bottle, compact, and lip butter is infused with botanical squalane, barrier-loving peptides, and micro-milled mineral pigments that move naturally with your expression.
+            </p>
+
+            <div class="pillar-list">
+              <div class="pillar-item">
+                <span class="pillar-num">01</span>
+                <div>
+                  <h3>Zero-Crack Velvet</h3>
+                  <p>Whipped elastomer cushions blur fine lip lines while locking moisture inside for all-day comfort.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num">02</span>
+                <div>
+                  <h3>Light-Bending Glass Shine</h3>
+                  <p>Non-sticky refractive esters deliver a wet-look mirror glow with a featherlight feel.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num">03</span>
+                <div>
+                  <h3>Clean &amp; Cruelty-Free</h3>
+                  <p>Dermatologist-tested, paraben-free, and 100% vegan across every single shade.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOW RITUAL INTERACTIVE ACCORDION -->
+    <section class="section ritual-section" id="ritual">
+      <div class="container ritual-grid">
+        <div class="ritual-intro" data-reveal="up">
+          <span class="section-eyebrow">3-STEP BEAUTY RITUAL</span>
+          <h2 class="section-title">The Effortless <em>Daily Glow</em></h2>
+          <p class="section-desc">Layer textures from sheer hydration to high-definition velvet in under three minutes.</p>
+          <div class="ritual-preview-card">
+            <img src="images/product-serum.jpg" alt="Rose Quartz Glass Serum Layering" />
+            <div>
+              <small>PRO ARTIST TIP</small>
+              <p>Press two drops of Rose Quartz Glass Serum over cheekbones before sealing lips with Peptide Velvet Lip Butter.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ritual-accordion" data-reveal="up">
+          <div class="accordion-item is-open">
+            <button class="accordion-trigger" type="button" aria-expanded="true">
+              <span><strong>Step 01</strong> &mdash; Glass Skin Peptide Prep</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Press two drops of Rose Quartz Glass Serum onto damp skin to create a dewy, light-reflective canvas that prevents pigment settling.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span><strong>Step 02</strong> &mdash; Silk Skin Veil Complexion</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Blend Silk Skin Tint Veil outward from the center of the face for an airbrushed, second-skin satin radiance.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false">
+              <span><strong>Step 03</strong> &mdash; Velvet Lip Contour &amp; Glaze</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel">
+              <p>Glide Peptide Velvet Lip Butter across the center of the lips and diffuse the edges with your fingertip for a plush, sculpted pillow finish.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP DROP CLUB NEWSLETTER -->
+    <section class="section vip-section" id="vip-club">
+      <div class="container">
+        <div class="vip-card" data-reveal="scale">
+          <div class="vip-card__glow"></div>
+          <span class="section-eyebrow">PRIVATE ACCESS</span>
+          <h2 class="section-title">Join The <em>Velvet</em> Drop List</h2>
+          <p>Receive early access to limited-edition collections, shade restocks, and private beauty masterclasses.</p>
+
+          <form class="vip-form" id="vipForm">
+            <input type="email" id="vipEmail" placeholder="Enter your email address" required aria-label="Email address" />
+            <button type="submit" class="btn btn--primary magnetic-btn">Unlock 15% Off</button>
+          </form>
+          <p class="vip-feedback" id="vipFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo__main">KYLIE</span>
+        <span class="brand-logo__tag">COSMETIC</span>
+        <p>Cruelty-free luxury beauty crafted for modern radiance.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hero">Top</a>
+        <a href="#bestsellers">Bestsellers</a>
+        <a href="#shade-studio">Shade Studio</a>
+        <a href="#campaign">Campaign</a>
+        <a href="#ritual">Glow Ritual</a>
+      </div>
+
+      <div class="footer-copy">
+        <span>&copy; 2026 KYLIE COSMETIC STUDIO. ALL RIGHTS RESERVED.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="bag-drawer__header">
+      <h3>Your Velvet Bag</h3>
+      <button class="bag-close" id="bagClose" type="button" aria-label="Close Bag">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingMessage">Add $75 for complimentary luxury shipping</p>
+      <div class="shipping-meter__bar"><span id="shippingBar"></span></div>
+    </div>
+
+    <div class="bag-items" id="bagItems">
+      <div class="bag-empty">
+        <p>Your velvet bag is currently empty.</p>
+        <a href="#bestsellers" class="btn btn--ghost" id="bagExploreBtn">Explore Icons</a>
+      </div>
+    </div>
+
+    <div class="bag-drawer__footer">
+      <div class="bag-subtotal">
+        <span>Subtotal</span>
+        <strong id="bagSubtotal">$0</strong>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn" type="button">Checkout Experience</button>
+    </div>
+  </aside>
+
+  <!-- SCROLL PROGRESS RING -->
+  <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Back to Top">
+    <svg viewBox="0 0 48 48" class="scroll-top__svg">
+      <circle cx="24" cy="24" r="20" class="scroll-top__track" />
+      <circle cx="24" cy="24" r="20" class="scroll-top__progress" id="scrollProgressRing" />
+    </svg>
+    <span>&uarr;</span>
+  </button>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
