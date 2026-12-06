@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KYLIE COSMETIC — Luxury Velvet &amp; Glow Studio</title>
-  <meta name="description" content="Kylie Cosmetic — Ultra-luxury velvet lip butters, peptide glosses, and luminous skin rituals crafted with effortless editorial motion." />
+  <title>FATIMA COSMETIC — Winter Silk &amp; Pink Glow Studio</title>
+  <meta name="description" content="Fatima Cosmetic — Luxury velvet lipsticks, precision lip liner combos, and luminous winter-ice skin rituals in pure white and light pink silk." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="is-loading">
-  <!-- Luxury Silk Curtain Preloader -->
+  <!-- Falling Winter Ice Crystals Canvas -->
+  <canvas id="winterIceCanvas" class="winter-ice-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Pink Silk Curtain Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader__curtain preloader__curtain--top"></div>
     <div class="preloader__curtain preloader__curtain--bottom"></div>
     <div class="preloader__center">
       <div class="preloader__ring"></div>
-      <span class="preloader__brand">KYLIE</span>
+      <span class="preloader__brand">FATIMA</span>
       <span class="preloader__sub">COSMETIC ATELIER</span>
       <div class="preloader__bar">
         <div class="preloader__progress" id="preloaderProgress"></div>
@@ -31,67 +34,72 @@
     <span class="cursor-ring__label" id="cursorLabel"></span>
   </div>
 
-  <!-- Ambient Floating Rose Glows -->
+  <!-- Light Pink Silk Ambient Ribbons -->
   <div class="ambient-canvas" aria-hidden="true">
     <span class="ambient-orb ambient-orb--1"></span>
     <span class="ambient-orb ambient-orb--2"></span>
     <span class="ambient-orb ambient-orb--3"></span>
+    <div class="silk-wave silk-wave--top"></div>
+    <div class="silk-wave silk-wave--bottom"></div>
   </div>
 
-  <!-- Top Announcement Bar -->
+  <!-- Soft Light-Pink Top Ribbon (No Black Line) -->
   <div class="announcement-bar">
     <div class="announcement-bar__track">
-      <span>NEW DROP: VELVET SILK &amp; PEPTIDE COLLECTION</span>
-      <span class="dot">&bull;</span>
+      <span>WINTER SILK EDIT: LIPSTICK &amp; LIP LINER COMBOS</span>
+      <span class="dot">&#10052;</span>
       <span>COMPLIMENTARY LUXURY GIFT OVER $75</span>
-      <span class="dot">&bull;</span>
-      <span>100% VEGAN &amp; CRUELTY-FREE FORMULAS</span>
-      <span class="dot">&bull;</span>
-      <span>NEW DROP: VELVET SILK &amp; PEPTIDE COLLECTION</span>
-      <span class="dot">&bull;</span>
+      <span class="dot">&#10052;</span>
+      <span>CONTACT: FTIMFATIMA85@GMAIL.COM</span>
+      <span class="dot">&#10052;</span>
+      <span>WINTER SILK EDIT: LIPSTICK &amp; LIP LINER COMBOS</span>
+      <span class="dot">&#10052;</span>
       <span>COMPLIMENTARY LUXURY GIFT OVER $75</span>
-      <span class="dot">&bull;</span>
-      <span>100% VEGAN &amp; CRUELTY-FREE FORMULAS</span>
+      <span class="dot">&#10052;</span>
+      <span>CONTACT: FTIMFATIMA85@GMAIL.COM</span>
     </div>
   </div>
 
-  <!-- Floating Glass Header -->
+  <!-- Floating White & Blush Glass Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <nav class="nav-group nav-group--left" aria-label="Primary Navigation Left">
-        <a href="#new-drops" class="nav-link">New Drops</a>
-        <a href="#bestsellers" class="nav-link">Bestsellers</a>
+      <nav class="nav-group nav-group--left" aria-label="Primary Navigation">
+        <a href="#bestsellers" class="nav-link">Lip Combos</a>
+        <a href="#women-muses" class="nav-link">Women Muses</a>
         <a href="#shade-studio" class="nav-link">Shade Studio</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <a href="#hero" class="brand-logo" aria-label="Kylie Cosmetic Home">
-        <span class="brand-logo__main">KYLIE</span>
+      <a href="#hero" class="brand-logo" aria-label="Fatima Cosmetic Home">
+        <span class="brand-logo__main">FATIMA</span>
         <span class="brand-logo__tag">COSMETIC</span>
       </a>
 
-      <nav class="nav-group nav-group--right" aria-label="Primary Navigation Right">
-        <a href="#campaign" class="nav-link">Campaign</a>
-        <a href="#ritual" class="nav-link">Glow Ritual</a>
+      <!-- Bag + Hamburger Menu Right Beside Each Other on the Right -->
+      <div class="header-right-actions">
         <button class="bag-trigger magnetic-btn" id="bagTrigger" type="button" aria-label="Open Shopping Bag">
           <span class="bag-trigger__text">Bag</span>
           <span class="bag-trigger__count" id="bagCount">0</span>
         </button>
-      </nav>
 
-      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-      </button>
+        <button class="hamburger-btn" id="mobileMenuBtn" type="button" aria-label="Open Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Right-Aligned Glass Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#new-drops" class="mobile-drawer__link">New Drops</a>
-      <a href="#bestsellers" class="mobile-drawer__link">Bestsellers</a>
+      <a href="#hero" class="mobile-drawer__link">Home</a>
+      <a href="#bestsellers" class="mobile-drawer__link">Lip Combos &amp; Lipsticks</a>
+      <a href="#women-muses" class="mobile-drawer__link">Women Muses</a>
       <a href="#shade-studio" class="mobile-drawer__link">Shade Studio</a>
-      <a href="#campaign" class="mobile-drawer__link">Campaign</a>
-      <a href="#ritual" class="mobile-drawer__link">Glow Ritual</a>
-      <a href="#vip-club" class="mobile-drawer__link">VIP Drop Club</a>
+      <a href="#campaign" class="mobile-drawer__link">Atelier Story</a>
+      <a href="#ritual" class="mobile-drawer__link">Winter Glow Ritual</a>
+      <a href="#contact" class="mobile-drawer__link">Contact Us</a>
+      <a href="mailto:ftimfatima85@gmail.com" class="mobile-drawer__email">ftimfatima85@gmail.com</a>
     </div>
   </header>
 
@@ -102,38 +110,38 @@
         <div class="hero-content">
           <div class="hero-eyebrow reveal-hero">
             <span class="pulse-dot"></span>
-            <span>SPRING / SUMMER VELVET EDIT</span>
+            <span>WINTER ICE &amp; LIGHT PINK SILK EDIT</span>
           </div>
 
           <h1 class="hero-title">
-            <span class="line-wrap"><span class="line-inner">Velvet</span></span>
-            <span class="line-wrap"><span class="line-inner"><em>Silk</em> &amp; Pure</span></span>
+            <span class="line-wrap"><span class="line-inner">Pink Silk</span></span>
+            <span class="line-wrap"><span class="line-inner"><em>Velvet</em> Lip</span></span>
             <span class="line-wrap"><span class="line-inner">Radiance.</span></span>
           </h1>
 
           <p class="hero-subtitle reveal-hero">
-            Weightless high-pigment lip kits, peptide-infused lip butters, and luminous skin veils engineered to melt seamlessly into skin with an effortless editorial finish.
+            Sculpted velvet lipsticks, matching lip liner combos, and frosted peptide serums crafted on a weightless white-and-blush silk canvas with shimmering winter glow.
           </p>
 
           <div class="hero-actions reveal-hero">
-            <a href="#bestsellers" class="btn btn--primary magnetic-btn" data-cursor="EXPLORE">
-              <span>Explore Collection</span>
+            <a href="#bestsellers" class="btn btn--primary magnetic-btn" data-cursor="SHOP">
+              <span>Shop Lip Combos</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a href="#shade-studio" class="btn btn--ghost magnetic-btn" data-cursor="SHADES">
-              <span>Try Shade Studio</span>
+            <a href="#women-muses" class="btn btn--ghost magnetic-btn" data-cursor="LOOKS">
+              <span>Women Lookbook</span>
             </a>
           </div>
 
           <div class="hero-metrics reveal-hero">
             <div class="metric-item">
               <strong class="counter" data-target="24">0</strong><span class="metric-unit">H</span>
-              <p>Velvet Comfort</p>
+              <p>Silk Lip Wear</p>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-item">
               <strong class="counter" data-target="18">0</strong><span class="metric-unit">+</span>
-              <p>Curated Shades</p>
+              <p>Lip Combos</p>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-item">
@@ -147,22 +155,22 @@
           <div class="hero-card-3d" id="heroTiltCard">
             <div class="hero-card-3d__aura"></div>
             <div class="hero-frame">
-              <img src="images/campaign-collection.jpg" alt="Kylie Cosmetic Luxury Beauty Collection on Marble" class="hero-frame__img parallax-img" />
+              <img src="images/campaign-collection.jpg" alt="Fatima Cosmetic Luxury Pink Silk Collection" class="hero-frame__img parallax-img" />
               <div class="hero-frame__sheen"></div>
             </div>
 
             <!-- Floating Interactive Badges -->
-            <div class="float-badge float-badge--top" data-parallax-speed="0.06">
-              <span class="float-badge__swatch" style="--swatch:#C86D7B;"></span>
+            <div class="float-badge float-badge--top">
+              <span class="float-badge__swatch" style="--swatch:#D96E88;"></span>
               <div>
-                <small>ICONIC SHADE</small>
-                <strong>Velvet Rose 808</strong>
+                <small>SIGNATURE COMBO</small>
+                <strong>Fatima Rose 808</strong>
               </div>
             </div>
 
-            <div class="float-badge float-badge--bottom" data-parallax-speed="-0.05">
+            <div class="float-badge float-badge--bottom">
               <div class="float-badge__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <small>4.9 / 5 FROM 12K+ REVIEWS</small>
+              <small>4.9 / 5 FROM 12K+ WOMEN</small>
             </div>
           </div>
 
@@ -173,7 +181,7 @@
                 <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
               </defs>
               <text>
-                <textPath href="#stampCircle">KYLIE COSMETIC &bull; CLEAN LUXURY &bull; VELVET GLOW &bull;</textPath>
+                <textPath href="#stampCircle">FATIMA COSMETIC &bull; PINK SILK &bull; WINTER GLOW &bull;</textPath>
               </text>
             </svg>
             <span class="scroll-stamp__arrow">&darr;</span>
@@ -182,47 +190,122 @@
       </div>
     </section>
 
-    <!-- KINETIC DUAL MARQUEE -->
-    <section class="marquee-band" id="new-drops" aria-label="Brand Highlights">
-      <div class="marquee-row marquee-row--forward">
-        <div class="marquee-track">
-          <span>PEPTIDE LIP BUTTER</span><i>&#10022;</i>
-          <span>MATTE LIP KIT</span><i>&#10022;</i>
-          <span>SILK SKIN VEIL</span><i>&#10022;</i>
-          <span>GLASS SKIN SERUM</span><i>&#10022;</i>
-          <span>ROSE QUARTZ GLOSS</span><i>&#10022;</i>
-          <span>PEPTIDE LIP BUTTER</span><i>&#10022;</i>
-          <span>MATTE LIP KIT</span><i>&#10022;</i>
-          <span>SILK SKIN VEIL</span><i>&#10022;</i>
-          <span>GLASS SKIN SERUM</span><i>&#10022;</i>
-          <span>ROSE QUARTZ GLOSS</span><i>&#10022;</i>
-        </div>
-      </div>
-    </section>
-
-    <!-- BESTSELLERS COLLECTION WITH INTERACTIVE SWATCHES & QUICK ADD -->
+    <!-- LIP COMBOS, LIPSTICKS & SIGNATURE BESTSELLERS -->
     <section class="section collection-section" id="bestsellers">
       <div class="container">
         <div class="section-header" data-reveal="up">
-          <span class="section-eyebrow">CURATED ICONS</span>
-          <h2 class="section-title">Signature <em>Bestsellers</em></h2>
-          <p class="section-desc">Tap any shade swatch to preview its aura and add directly to your velvet bag.</p>
+          <span class="section-eyebrow">LIP COMBOS &amp; LIPSTICKS</span>
+          <h2 class="section-title">Signature <em>Pink Silk</em> Collection</h2>
+          <p class="section-desc">Pair precision lip liners with creamy velvet lipsticks or tap any shade to preview its blush aura.</p>
         </div>
 
         <div class="filter-pills" data-reveal="up">
           <button class="filter-pill is-active" data-filter="all" type="button">All Icons</button>
-          <button class="filter-pill" data-filter="lips" type="button">Lips</button>
-          <button class="filter-pill" data-filter="complexion" type="button">Complexion</button>
-          <button class="filter-pill" data-filter="skin" type="button">Skin Glow</button>
+          <button class="filter-pill" data-filter="combos" type="button">Lip Combos</button>
+          <button class="filter-pill" data-filter="lipsticks" type="button">Lipsticks</button>
+          <button class="filter-pill" data-filter="skin" type="button">Skin &amp; Glow</button>
         </div>
 
         <div class="product-grid" id="productGrid">
-          <!-- Product 1 -->
-          <article class="product-card" data-category="lips" data-reveal="up" data-delay="0">
+          <!-- Product 1: Lip Combo Duo -->
+          <article class="product-card" data-category="combos" data-reveal="up" data-delay="0">
+            <div class="product-card__media" data-cursor="COMBO">
+              <span class="product-badge product-badge--new">LIP COMBO DUO</span>
+              <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
+              <div class="product-card__glow" style="--card-glow:#E27A95;"></div>
+              <img src="images/lip-combo-kit.svg" alt="Fatima Velvet Lipstick and Lip Liner Combo Duo" class="product-card__img" />
+              <div class="product-card__overlay">
+                <button class="quick-add-btn" type="button"
+                  data-id="fatima-lip-combo"
+                  data-name="Velvet Lipstick + Liner Combo"
+                  data-price="36"
+                  data-image="images/lip-combo-kit.svg">
+                  + Quick Add &mdash; $36
+                </button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <div class="product-card__top">
+                <h3>Velvet Lip Combo Duo</h3>
+                <span class="product-price">$36</span>
+              </div>
+              <p class="product-shade-name">Shade: <strong>Fatima Pink Rose</strong></p>
+              <div class="swatch-row" role="group" aria-label="Select shade">
+                <button class="swatch is-active" type="button" style="--c:#DC6D89" data-shade="Fatima Pink Rose" aria-label="Fatima Pink Rose"></button>
+                <button class="swatch" type="button" style="--c:#B84C68" data-shade="Berry Silk" aria-label="Berry Silk"></button>
+                <button class="swatch" type="button" style="--c:#E89DB0" data-shade="Ice Petal" aria-label="Ice Petal"></button>
+                <button class="swatch" type="button" style="--c:#9B3D4E" data-shade="Cocoa Mauve" aria-label="Cocoa Mauve"></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Velvet Matte Lipstick -->
+          <article class="product-card" data-category="lipsticks" data-reveal="up" data-delay="90">
             <div class="product-card__media" data-cursor="VIEW">
               <span class="product-badge">BESTSELLER</span>
               <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
-              <div class="product-card__glow" style="--card-glow:#D87B89;"></div>
+              <div class="product-card__glow" style="--card-glow:#C84A61;"></div>
+              <img src="images/lipstick-bullet.jpg" alt="Couture Velvet Matte Lipstick" class="product-card__img" />
+              <div class="product-card__overlay">
+                <button class="quick-add-btn" type="button"
+                  data-id="couture-lipstick"
+                  data-name="Couture Velvet Lipstick"
+                  data-price="26"
+                  data-image="images/lipstick-bullet.jpg">
+                  + Quick Add &mdash; $26
+                </button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <div class="product-card__top">
+                <h3>Couture Velvet Lipstick</h3>
+                <span class="product-price">$26</span>
+              </div>
+              <p class="product-shade-name">Shade: <strong>Ruby Cashmere</strong></p>
+              <div class="swatch-row" role="group" aria-label="Select shade">
+                <button class="swatch is-active" type="button" style="--c:#B9344C" data-shade="Ruby Cashmere" aria-label="Ruby Cashmere"></button>
+                <button class="swatch" type="button" style="--c:#D9738A" data-shade="Blush Velvet" aria-label="Blush Velvet"></button>
+                <button class="swatch" type="button" style="--c:#8E3B46" data-shade="Plum Satin" aria-label="Plum Satin"></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: Pink Lip & Blush Combo Set -->
+          <article class="product-card" data-category="combos" data-reveal="up" data-delay="180">
+            <div class="product-card__media" data-cursor="SET">
+              <span class="product-badge product-badge--new">PINK SILK SET</span>
+              <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
+              <div class="product-card__glow" style="--card-glow:#EA8EA6;"></div>
+              <img src="images/lipstick-pink.jpg" alt="Pink Silk Lipstick and Blush Palette Combo" class="product-card__img" />
+              <div class="product-card__overlay">
+                <button class="quick-add-btn" type="button"
+                  data-id="pink-silk-combo-box"
+                  data-name="Pink Silk Lip &amp; Cheek Combo"
+                  data-price="54"
+                  data-image="images/lipstick-pink.jpg">
+                  + Quick Add &mdash; $54
+                </button>
+              </div>
+            </div>
+            <div class="product-card__info">
+              <div class="product-card__top">
+                <h3>Pink Silk Lip &amp; Cheek Combo</h3>
+                <span class="product-price">$54</span>
+              </div>
+              <p class="product-shade-name">Shade: <strong>Rosewood Suite</strong></p>
+              <div class="swatch-row" role="group" aria-label="Select shade">
+                <button class="swatch is-active" type="button" style="--c:#DE6D85" data-shade="Rosewood Suite" aria-label="Rosewood Suite"></button>
+                <button class="swatch" type="button" style="--c:#F0A3B5" data-shade="Sugar Frosted" aria-label="Sugar Frosted"></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4: Peptide Velvet Lip Butter -->
+          <article class="product-card" data-category="lipsticks" data-reveal="up" data-delay="270">
+            <div class="product-card__media" data-cursor="VIEW">
+              <span class="product-badge">WINTER HYDRATION</span>
+              <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
+              <div class="product-card__glow" style="--card-glow:#E798AA;"></div>
               <img src="images/product-lipbutter.jpg" alt="Peptide Velvet Lip Butter" class="product-card__img" />
               <div class="product-card__overlay">
                 <button class="quick-add-btn" type="button"
@@ -239,22 +322,21 @@
                 <h3>Peptide Velvet Lip Butter</h3>
                 <span class="product-price">$24</span>
               </div>
-              <p class="product-shade-name">Shade: <strong>Velvet Rose 808</strong></p>
+              <p class="product-shade-name">Shade: <strong>Winter Rose Milk</strong></p>
               <div class="swatch-row" role="group" aria-label="Select shade">
-                <button class="swatch is-active" type="button" style="--c:#C86D7B" data-shade="Velvet Rose 808" aria-label="Velvet Rose 808"></button>
-                <button class="swatch" type="button" style="--c:#B35361" data-shade="Candy K" aria-label="Candy K"></button>
-                <button class="swatch" type="button" style="--c:#8E4A4B" data-shade="Dolce Espresso" aria-label="Dolce Espresso"></button>
+                <button class="swatch is-active" type="button" style="--c:#E8B3BF" data-shade="Winter Rose Milk" aria-label="Winter Rose Milk"></button>
+                <button class="swatch" type="button" style="--c:#C86D7B" data-shade="Velvet Rose 808" aria-label="Velvet Rose 808"></button>
                 <button class="swatch" type="button" style="--c:#DDA0A7" data-shade="Petal Cloud" aria-label="Petal Cloud"></button>
               </div>
             </div>
           </article>
 
-          <!-- Product 2 -->
-          <article class="product-card" data-category="complexion" data-reveal="up" data-delay="120">
+          <!-- Product 5: Silk Skin Tint Veil -->
+          <article class="product-card" data-category="skin" data-reveal="up" data-delay="360">
             <div class="product-card__media" data-cursor="VIEW">
-              <span class="product-badge product-badge--new">NEW DROP</span>
+              <span class="product-badge">SILK FINISH</span>
               <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
-              <div class="product-card__glow" style="--card-glow:#E89CAB;"></div>
+              <div class="product-card__glow" style="--card-glow:#F0B5C2;"></div>
               <img src="images/product-foundation.jpg" alt="Silk Skin Tint Veil" class="product-card__img" />
               <div class="product-card__overlay">
                 <button class="quick-add-btn" type="button"
@@ -271,21 +353,21 @@
                 <h3>Silk Skin Tint Veil</h3>
                 <span class="product-price">$38</span>
               </div>
-              <p class="product-shade-name">Shade: <strong>Warm Porcelain</strong></p>
+              <p class="product-shade-name">Shade: <strong>Porcelain Pink</strong></p>
               <div class="swatch-row" role="group" aria-label="Select shade">
-                <button class="swatch is-active" type="button" style="--c:#E9CBB8" data-shade="Warm Porcelain" aria-label="Warm Porcelain"></button>
-                <button class="swatch" type="button" style="--c:#D7A88D" data-shade="Golden Honey" aria-label="Golden Honey"></button>
-                <button class="swatch" type="button" style="--c:#A6725B" data-shade="Caramel Silk" aria-label="Caramel Silk"></button>
+                <button class="swatch is-active" type="button" style="--c:#F2D5D9" data-shade="Porcelain Pink" aria-label="Porcelain Pink"></button>
+                <button class="swatch" type="button" style="--c:#DFB09B" data-shade="Golden Honey" aria-label="Golden Honey"></button>
+                <button class="swatch" type="button" style="--c:#B37D68" data-shade="Caramel Silk" aria-label="Caramel Silk"></button>
               </div>
             </div>
           </article>
 
-          <!-- Product 3 -->
-          <article class="product-card" data-category="skin" data-reveal="up" data-delay="240">
+          <!-- Product 6: Rose Quartz Glass Serum -->
+          <article class="product-card" data-category="skin" data-reveal="up" data-delay="450">
             <div class="product-card__media" data-cursor="VIEW">
-              <span class="product-badge">VIRAL FAVORITE</span>
+              <span class="product-badge product-badge--new">FROSTED GLOW</span>
               <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
-              <div class="product-card__glow" style="--card-glow:#E18A7D;"></div>
+              <div class="product-card__glow" style="--card-glow:#F3BAC8;"></div>
               <img src="images/product-serum.jpg" alt="Rose Quartz Glass Serum" class="product-card__img" />
               <div class="product-card__overlay">
                 <button class="quick-add-btn" type="button"
@@ -302,42 +384,64 @@
                 <h3>Rose Quartz Glass Serum</h3>
                 <span class="product-price">$42</span>
               </div>
-              <p class="product-shade-name">Shade: <strong>Luminous Rose</strong></p>
+              <p class="product-shade-name">Shade: <strong>Ice Dew Pink</strong></p>
               <div class="swatch-row" role="group" aria-label="Select shade">
-                <button class="swatch is-active" type="button" style="--c:#F0C1B6" data-shade="Luminous Rose" aria-label="Luminous Rose"></button>
-                <button class="swatch" type="button" style="--c:#F6DDD5" data-shade="Champagne Dew" aria-label="Champagne Dew"></button>
-                <button class="swatch" type="button" style="--c:#DF9FA7" data-shade="Blush Aura" aria-label="Blush Aura"></button>
+                <button class="swatch is-active" type="button" style="--c:#F4C8D2" data-shade="Ice Dew Pink" aria-label="Ice Dew Pink"></button>
+                <button class="swatch" type="button" style="--c:#F7E1E6" data-shade="Snow Pearl" aria-label="Snow Pearl"></button>
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
 
-          <!-- Product 4 -->
-          <article class="product-card" data-category="skin" data-reveal="up" data-delay="360">
-            <div class="product-card__media" data-cursor="VIEW">
-              <span class="product-badge product-badge--new">LIMITED EDIT</span>
-              <button class="wishlist-btn" type="button" aria-label="Save to Wishlist">&#9825;</button>
-              <div class="product-card__glow" style="--card-glow:#D4AF9A;"></div>
-              <img src="images/campaign-collection.jpg" alt="Complete Atelier Glow Trio" class="product-card__img" />
-              <div class="product-card__overlay">
-                <button class="quick-add-btn" type="button"
-                  data-id="atelier-trio"
-                  data-name="Complete Atelier Glow Trio"
-                  data-price="88"
-                  data-image="images/campaign-collection.jpg">
-                  + Quick Add &mdash; $88
-                </button>
-              </div>
+    <!-- WOMEN MUSES LOOKBOOK SECTION -->
+    <section class="section muses-section" id="women-muses">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-eyebrow">FATIMA WOMEN MUSES</span>
+          <h2 class="section-title">Seen On <em>Luminous</em> Women</h2>
+          <p class="section-desc">Real velvet pigments and rose-lit finishes worn effortlessly from winter mornings to candlelit nights.</p>
+        </div>
+
+        <div class="muses-grid">
+          <article class="muse-card" data-reveal="up" data-delay="0">
+            <div class="muse-card__media">
+              <img src="images/woman-beauty.jpg" alt="Woman wearing Fatima Rose Pink Silk Lipstick with white winter feather" class="muse-card__img" />
+              <span class="muse-tag">WINTER ROSE COMBO</span>
             </div>
-            <div class="product-card__info">
-              <div class="product-card__top">
-                <h3>Complete Atelier Glow Trio</h3>
-                <span class="product-price">$88</span>
+            <div class="muse-card__body">
+              <div>
+                <h3>Amira &mdash; Frosted Pink Silk</h3>
+                <p>Wearing <strong>Fatima Pink Rose Lip Combo</strong> topped with Peptide Velvet Lip Butter for a soft, winter-feather pout.</p>
               </div>
-              <p class="product-shade-name">Shade: <strong>Universal Champagne</strong></p>
-              <div class="swatch-row" role="group" aria-label="Select shade">
-                <button class="swatch is-active" type="button" style="--c:#E5C6B3" data-shade="Universal Champagne" aria-label="Universal Champagne"></button>
-                <button class="swatch" type="button" style="--c:#F4DCE0" data-shade="Pearl Dew" aria-label="Pearl Dew"></button>
+              <button class="btn btn--primary quick-add-btn" type="button"
+                data-id="muse-amira-combo"
+                data-name="Amira Pink Rose Lip Combo"
+                data-price="36"
+                data-image="images/woman-beauty.jpg">
+                Shop Her Look &mdash; $36
+              </button>
+            </div>
+          </article>
+
+          <article class="muse-card" data-reveal="up" data-delay="140">
+            <div class="muse-card__media">
+              <img src="images/woman-editorial-1.jpg" alt="Woman wearing Fatima Crimson Velvet Matte Lipstick" class="muse-card__img" />
+              <span class="muse-tag">VELVET CRIMSON</span>
+            </div>
+            <div class="muse-card__body">
+              <div>
+                <h3>Noor &mdash; Couture Ruby Velvet</h3>
+                <p>Wearing <strong>Couture Velvet Lipstick (Ruby Cashmere)</strong> paired with Precision Lip Liner for crisp editorial definition.</p>
               </div>
+              <button class="btn btn--primary quick-add-btn" type="button"
+                data-id="muse-noor-lipstick"
+                data-name="Noor Ruby Velvet Lipstick Combo"
+                data-price="34"
+                data-image="images/woman-editorial-1.jpg">
+                Shop Her Look &mdash; $34
+              </button>
             </div>
           </article>
         </div>
@@ -348,7 +452,7 @@
     <section class="section studio-section" id="shade-studio">
       <div class="container studio-grid">
         <div class="studio-visualizer" data-reveal="scale">
-          <div class="studio-orb-stage" id="studioStage" style="--active-shade:#C86D7B; --active-shade-soft:#F6D5DC;">
+          <div class="studio-orb-stage" id="studioStage" style="--active-shade:#D96E88; --active-shade-soft:#FCE2EA;">
             <div class="studio-liquid-blob"></div>
             <div class="studio-liquid-blob studio-liquid-blob--secondary"></div>
 
@@ -356,7 +460,7 @@
               <div class="lipstick-bullet" id="lipstickBullet"></div>
               <div class="lipstick-collar"></div>
               <div class="lipstick-base">
-                <span>KYLIE</span>
+                <span>FATIMA</span>
               </div>
             </div>
 
@@ -366,65 +470,65 @@
 
         <div class="studio-controls" data-reveal="up">
           <span class="section-eyebrow">INTERACTIVE SHADE STUDIO</span>
-          <h2 class="section-title">Find Your <em>Signature</em> Tone</h2>
+          <h2 class="section-title">Find Your <em>Signature</em> Lip Shade</h2>
           <p class="studio-desc" id="studioDesc">
-            A plush, petal-soft dusty rose with neutral undertones that flatters every complexion with zero-feathering precision.
+            A plush, petal-soft dusty pink-rose with neutral undertones that flatters every complexion with zero-feathering precision.
           </p>
 
           <div class="studio-shade-list" id="studioShadeList">
             <button class="studio-shade-btn is-active" type="button"
-              data-name="Velvet Rose 808"
-              data-color="#C86D7B"
-              data-soft="#F6D5DC"
+              data-name="Fatima Pink Rose"
+              data-color="#D96E88"
+              data-soft="#FCE2EA"
               data-finish="VELVET MATTE FINISH"
-              data-desc="A plush, petal-soft dusty rose with neutral undertones that flatters every complexion with zero-feathering precision."
-              data-price="32">
-              <span class="studio-shade-btn__dot" style="background:#C86D7B;"></span>
-              <span>Velvet Rose 808</span>
+              data-desc="A plush, petal-soft dusty pink-rose with neutral undertones that flatters every complexion with zero-feathering precision."
+              data-price="36">
+              <span class="studio-shade-btn__dot" style="background:#D96E88;"></span>
+              <span>Fatima Pink Rose</span>
             </button>
 
             <button class="studio-shade-btn" type="button"
-              data-name="Candy K Silk"
-              data-color="#B96570"
-              data-soft="#F0C7CC"
-              data-finish="SOFT SATIN MATTE"
-              data-desc="Our iconic warm pinky-nude reimagined in an ultra-whipped cashmere cream formula."
+              data-name="Winter Blossom"
+              data-color="#EB94AA"
+              data-soft="#FFF0F5"
+              data-finish="SOFT SILK SATIN"
+              data-desc="Our luminous winter-ice baby pink formulated in a whipped cashmere cream texture."
               data-price="32">
-              <span class="studio-shade-btn__dot" style="background:#B96570;"></span>
-              <span>Candy K Silk</span>
+              <span class="studio-shade-btn__dot" style="background:#EB94AA;"></span>
+              <span>Winter Blossom</span>
             </button>
 
             <button class="studio-shade-btn" type="button"
               data-name="Crystal Quartz"
-              data-color="#E79CAE"
-              data-soft="#FCE5EC"
+              data-color="#F0A5B7"
+              data-soft="#FFF4F7"
               data-finish="MIRROR PEPTIDE GLOSS"
               data-desc="Sheer rose-quartz glass shine infused with tri-peptides and hyaluronic spheres for instant plumpness."
               data-price="24">
-              <span class="studio-shade-btn__dot" style="background:#E79CAE;"></span>
+              <span class="studio-shade-btn__dot" style="background:#F0A5B7;"></span>
               <span>Crystal Quartz</span>
             </button>
 
             <button class="studio-shade-btn" type="button"
-              data-name="Dolce Espresso"
-              data-color="#7E4246"
-              data-soft="#DFB9BC"
+              data-name="Rosewood Silk"
+              data-color="#B1546C"
+              data-soft="#F6D5DF"
               data-finish="RICH VELVET CREME"
-              data-desc="Deep roasted cocoa-rose designed for sculpted evening glamour and bold editorial contrast."
-              data-price="32">
-              <span class="studio-shade-btn__dot" style="background:#7E4246;"></span>
-              <span>Dolce Espresso</span>
+              data-desc="Warm spiced rosewood designed for sculpted evening glamour and effortless lip combo pairing."
+              data-price="34">
+              <span class="studio-shade-btn__dot" style="background:#B1546C;"></span>
+              <span>Rosewood Silk</span>
             </button>
 
             <button class="studio-shade-btn" type="button"
-              data-name="Crimson Noir"
-              data-color="#9A263C"
-              data-soft="#EAB8C2"
+              data-name="Ruby Cashmere"
+              data-color="#B9344C"
+              data-soft="#F7CCD6"
               data-finish="HIGH-IMPACT MATTE"
               data-desc="Blue-toned ruby velvet that brightens the complexion in a single effortless glide."
-              data-price="34">
-              <span class="studio-shade-btn__dot" style="background:#9A263C;"></span>
-              <span>Crimson Noir</span>
+              data-price="26">
+              <span class="studio-shade-btn__dot" style="background:#B9344C;"></span>
+              <span>Ruby Cashmere</span>
             </button>
           </div>
 
@@ -435,7 +539,7 @@
 
           <div class="studio-cta-row">
             <button class="btn btn--primary magnetic-btn" id="studioAddBtn" type="button" data-cursor="ADD">
-              <span>Add <em id="studioSelectedName">Velvet Rose 808</em> &mdash; $<span id="studioPrice">32</span></span>
+              <span>Add <em id="studioSelectedName">Fatima Pink Rose</em> &mdash; $<span id="studioPrice">36</span></span>
             </button>
           </div>
         </div>
@@ -447,40 +551,40 @@
       <div class="container">
         <div class="campaign-grid">
           <div class="campaign-media" data-reveal="mask">
-            <img src="images/campaign-collection.jpg" alt="Kylie Cosmetic Studio Editorial Collection" class="campaign-media__img parallax-img" />
+            <img src="images/campaign-collection.jpg" alt="Fatima Cosmetic Pink Silk Studio Collection" class="campaign-media__img parallax-img" />
             <div class="campaign-caption">
-              <span>CAMPAIGN 04 // PARIS &amp; CALABASAS</span>
+              <span>WINTER SILK EDITION // FATIMA ATELIER</span>
               <strong>Skin-First Couture Pigments</strong>
             </div>
           </div>
 
           <div class="campaign-story" data-reveal="up">
             <span class="section-eyebrow">THE ATELIER PHILOSOPHY</span>
-            <h2 class="section-title">Formulated Like Skincare. <em>Worn Like Silk.</em></h2>
+            <h2 class="section-title">Formulated Like Skincare. <em>Worn Like Pink Silk.</em></h2>
             <p class="campaign-lead">
-              Every bottle, compact, and lip butter is infused with botanical squalane, barrier-loving peptides, and micro-milled mineral pigments that move naturally with your expression.
+              Every lipstick, lip liner combo, and frosted serum is infused with botanical squalane, barrier-loving peptides, and micro-milled mineral pigments crafted for effortless grace.
             </p>
 
             <div class="pillar-list">
               <div class="pillar-item">
                 <span class="pillar-num">01</span>
                 <div>
-                  <h3>Zero-Crack Velvet</h3>
-                  <p>Whipped elastomer cushions blur fine lip lines while locking moisture inside for all-day comfort.</p>
+                  <h3>Zero-Crack Velvet Lipsticks</h3>
+                  <p>Whipped elastomer cushions blur fine lip lines while locking winter moisture inside all day.</p>
                 </div>
               </div>
               <div class="pillar-item">
                 <span class="pillar-num">02</span>
                 <div>
-                  <h3>Light-Bending Glass Shine</h3>
-                  <p>Non-sticky refractive esters deliver a wet-look mirror glow with a featherlight feel.</p>
+                  <h3>Matched Lip Liner Combos</h3>
+                  <p>Ultra-creamy precision liners glide smoothly without tugging to sculpt and amplify every shade.</p>
                 </div>
               </div>
               <div class="pillar-item">
                 <span class="pillar-num">03</span>
                 <div>
                   <h3>Clean &amp; Cruelty-Free</h3>
-                  <p>Dermatologist-tested, paraben-free, and 100% vegan across every single shade.</p>
+                  <p>Dermatologist-tested, paraben-free, and 100% vegan across every single product.</p>
                 </div>
               </div>
             </div>
@@ -493,14 +597,14 @@
     <section class="section ritual-section" id="ritual">
       <div class="container ritual-grid">
         <div class="ritual-intro" data-reveal="up">
-          <span class="section-eyebrow">3-STEP BEAUTY RITUAL</span>
-          <h2 class="section-title">The Effortless <em>Daily Glow</em></h2>
-          <p class="section-desc">Layer textures from sheer hydration to high-definition velvet in under three minutes.</p>
+          <span class="section-eyebrow">3-STEP WINTER GLOW RITUAL</span>
+          <h2 class="section-title">The Effortless <em>Daily Silk</em></h2>
+          <p class="section-desc">Layer textures from frosted ice hydration to soft pink velvet lips in under three minutes.</p>
           <div class="ritual-preview-card">
             <img src="images/product-serum.jpg" alt="Rose Quartz Glass Serum Layering" />
             <div>
               <small>PRO ARTIST TIP</small>
-              <p>Press two drops of Rose Quartz Glass Serum over cheekbones before sealing lips with Peptide Velvet Lip Butter.</p>
+              <p>Press two drops of Rose Quartz Glass Serum over cheekbones before lining and filling with Fatima Pink Rose Combo.</p>
             </div>
           </div>
         </div>
@@ -508,49 +612,57 @@
         <div class="ritual-accordion" data-reveal="up">
           <div class="accordion-item is-open">
             <button class="accordion-trigger" type="button" aria-expanded="true">
-              <span><strong>Step 01</strong> &mdash; Glass Skin Peptide Prep</span>
+              <span><strong>Step 01</strong> &mdash; Winter Ice Serum Prep</span>
               <span class="accordion-icon">+</span>
             </button>
             <div class="accordion-panel">
-              <p>Press two drops of Rose Quartz Glass Serum onto damp skin to create a dewy, light-reflective canvas that prevents pigment settling.</p>
+              <p>Press two drops of Rose Quartz Glass Serum onto clean skin for a luminous, frosted-silk canvas that keeps skin supple in cold air.</p>
             </div>
           </div>
 
           <div class="accordion-item">
             <button class="accordion-trigger" type="button" aria-expanded="false">
-              <span><strong>Step 02</strong> &mdash; Silk Skin Veil Complexion</span>
+              <span><strong>Step 02</strong> &mdash; Precision Lip Liner Sculpt</span>
               <span class="accordion-icon">+</span>
             </button>
             <div class="accordion-panel">
-              <p>Blend Silk Skin Tint Veil outward from the center of the face for an airbrushed, second-skin satin radiance.</p>
+              <p>Trace the Cupid's bow and outer corners with your Fatima Lip Combo liner to create soft fullness and lock color in place.</p>
             </div>
           </div>
 
           <div class="accordion-item">
             <button class="accordion-trigger" type="button" aria-expanded="false">
-              <span><strong>Step 03</strong> &mdash; Velvet Lip Contour &amp; Glaze</span>
+              <span><strong>Step 03</strong> &mdash; Velvet Lipstick &amp; Butter Glaze</span>
               <span class="accordion-icon">+</span>
             </button>
             <div class="accordion-panel">
-              <p>Glide Peptide Velvet Lip Butter across the center of the lips and diffuse the edges with your fingertip for a plush, sculpted pillow finish.</p>
+              <p>Swipe Couture Velvet Lipstick across the lips, then tap Peptide Velvet Lip Butter at the center for a plush pink-silk sheen.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VIP DROP CLUB NEWSLETTER -->
-    <section class="section vip-section" id="vip-club">
+    <!-- CONTACT & VIP DROP CLUB (LIGHT PINK SILK + GMAIL) -->
+    <section class="section vip-section" id="contact">
       <div class="container">
         <div class="vip-card" data-reveal="scale">
           <div class="vip-card__glow"></div>
-          <span class="section-eyebrow">PRIVATE ACCESS</span>
-          <h2 class="section-title">Join The <em>Velvet</em> Drop List</h2>
-          <p>Receive early access to limited-edition collections, shade restocks, and private beauty masterclasses.</p>
+          <span class="section-eyebrow">CONCIERGE &amp; VIP ACCESS</span>
+          <h2 class="section-title">Connect With <em>Fatima Cosmetic</em></h2>
+          <p>Questions about shade matching, custom lip combos, or wholesale beauty orders? Reach us directly or join our private pink-silk drop list.</p>
+
+          <div class="contact-pill-row">
+            <a href="mailto:ftimfatima85@gmail.com" class="contact-email-pill">
+              <span>&#9993;</span>
+              <span>ftimfatima85@gmail.com</span>
+            </a>
+            <button type="button" class="btn btn--ghost" id="copyEmailBtn">Copy Gmail</button>
+          </div>
 
           <form class="vip-form" id="vipForm">
-            <input type="email" id="vipEmail" placeholder="Enter your email address" required aria-label="Email address" />
-            <button type="submit" class="btn btn--primary magnetic-btn">Unlock 15% Off</button>
+            <input type="email" id="vipEmail" placeholder="Enter your email for 15% off" required aria-label="Email address" />
+            <button type="submit" class="btn btn--primary magnetic-btn">Join Drop List</button>
           </form>
           <p class="vip-feedback" id="vipFeedback" aria-live="polite"></p>
         </div>
@@ -562,21 +674,21 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-logo__main">KYLIE</span>
+        <span class="brand-logo__main">FATIMA</span>
         <span class="brand-logo__tag">COSMETIC</span>
-        <p>Cruelty-free luxury beauty crafted for modern radiance.</p>
+        <p>Cruelty-free luxury lipsticks &amp; pink silk beauty &bull; <a href="mailto:ftimfatima85@gmail.com" class="footer-mail">ftimfatima85@gmail.com</a></p>
       </div>
 
       <div class="footer-links">
         <a href="#hero">Top</a>
-        <a href="#bestsellers">Bestsellers</a>
+        <a href="#bestsellers">Lip Combos</a>
+        <a href="#women-muses">Women Muses</a>
         <a href="#shade-studio">Shade Studio</a>
-        <a href="#campaign">Campaign</a>
-        <a href="#ritual">Glow Ritual</a>
+        <a href="#contact">Contact</a>
       </div>
 
       <div class="footer-copy">
-        <span>&copy; 2026 KYLIE COSMETIC STUDIO. ALL RIGHTS RESERVED.</span>
+        <span>&copy; 2026 FATIMA COSMETIC STUDIO. ALL RIGHTS RESERVED.</span>
       </div>
     </div>
   </footer>
@@ -585,7 +697,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
     <div class="bag-drawer__header">
-      <h3>Your Velvet Bag</h3>
+      <h3>Your Pink Silk Bag</h3>
       <button class="bag-close" id="bagClose" type="button" aria-label="Close Bag">&times;</button>
     </div>
 
@@ -596,8 +708,8 @@
 
     <div class="bag-items" id="bagItems">
       <div class="bag-empty">
-        <p>Your velvet bag is currently empty.</p>
-        <a href="#bestsellers" class="btn btn--ghost" id="bagExploreBtn">Explore Icons</a>
+        <p>Your pink silk bag is currently empty.</p>
+        <a href="#bestsellers" class="btn btn--ghost" id="bagExploreBtn">Explore Lip Combos</a>
       </div>
     </div>
 

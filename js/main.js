@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KYLIE COSMETIC — Interactive Motion & Storefront Engine
+   FATIMA COSMETIC — Winter Ice, Pink Silk & Storefront Motion Engine
    ========================================================================== */
 
 (() => {
@@ -7,7 +7,80 @@
   const preloader = document.getElementById('preloader');
   const preloaderProgress = document.getElementById('preloaderProgress');
 
-  // 1. Luxury Silk Curtain Preloader
+  // 0. Winter Ice Small Falling Crystals Canvas
+  const iceCanvas = document.getElementById('winterIceCanvas');
+  if (iceCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ctx = iceCanvas.getContext('2d');
+    let width = (iceCanvas.width = window.innerWidth);
+    let height = (iceCanvas.height = window.innerHeight);
+
+    const resizeIce = () => {
+      width = iceCanvas.width = window.innerWidth;
+      height = iceCanvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', resizeIce);
+
+    const crystalCount = Math.min(72, Math.max(36, Math.floor(width / 22)));
+    const crystals = Array.from({ length: crystalCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.4 + 1.1,
+      vy: Math.random() * 0.65 + 0.32,
+      vx: Math.random() * 0.35 - 0.175,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: Math.random() * 0.018 + 0.008,
+      alpha: Math.random() * 0.5 + 0.38,
+      isPinkTint: Math.random() > 0.62,
+      isDiamond: Math.random() > 0.55,
+    }));
+
+    const renderWinterIce = () => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const c of crystals) {
+        c.swayPhase += c.swaySpeed;
+        c.y += c.vy;
+        c.x += c.vx + Math.sin(c.swayPhase) * 0.28;
+
+        if (c.y > height + 10) {
+          c.y = -10;
+          c.x = Math.random() * width;
+        }
+        if (c.x > width + 10) c.x = -10;
+        if (c.x < -10) c.x = width + 10;
+
+        ctx.save();
+        ctx.globalAlpha = c.alpha;
+        ctx.fillStyle = c.isPinkTint ? '#f8bfd2' : '#ffffff';
+        ctx.shadowColor = c.isPinkTint ? 'rgba(224, 124, 151, 0.45)' : 'rgba(210, 232, 255, 0.75)';
+        ctx.shadowBlur = 7;
+
+        if (c.isDiamond) {
+          // Small winter ice sparkle diamond
+          ctx.translate(c.x, c.y);
+          ctx.beginPath();
+          const s = c.r * 1.45;
+          ctx.moveTo(0, -s);
+          ctx.lineTo(s * 0.48, 0);
+          ctx.lineTo(0, s);
+          ctx.lineTo(-s * 0.48, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderWinterIce);
+    };
+    requestAnimationFrame(renderWinterIce);
+  }
+
+  // 1. Soft Pink Silk Curtain Preloader
   let loadPct = 0;
   const loadTimer = setInterval(() => {
     loadPct = Math.min(100, loadPct + Math.floor(Math.random() * 24) + 14);
@@ -125,15 +198,35 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // 6. Mobile Navigation Drawer
+  // 6. Right-Side Hamburger Menu Beside Bag
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
-  mobileMenuBtn?.addEventListener('click', () => {
+
+  const closeMenu = () => {
+    mobileDrawer?.classList.remove('is-open');
+    mobileMenuBtn?.classList.remove('is-active');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+  };
+
+  mobileMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
     const open = mobileDrawer?.classList.toggle('is-open');
+    mobileMenuBtn.classList.toggle('is-active', Boolean(open));
     mobileMenuBtn.setAttribute('aria-expanded', String(Boolean(open)));
   });
-  document.querySelectorAll('.mobile-drawer__link').forEach((link) => {
-    link.addEventListener('click', () => mobileDrawer?.classList.remove('is-open'));
+
+  document.querySelectorAll('.mobile-drawer__link, .mobile-drawer__email').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (
+      mobileDrawer?.classList.contains('is-open') &&
+      !mobileDrawer.contains(e.target) &&
+      !mobileMenuBtn?.contains(e.target)
+    ) {
+      closeMenu();
+    }
   });
 
   // 7. Scroll-Triggered Intersection Reveals
@@ -148,7 +241,7 @@
         revealObserver.unobserve(entry.target);
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.12 }
   );
   document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
@@ -202,7 +295,7 @@
     wishlistBtn?.addEventListener('click', () => {
       const liked = wishlistBtn.classList.toggle('is-liked');
       wishlistBtn.innerHTML = liked ? '&#9829;' : '&#9825;';
-      showToast(liked ? 'Saved to your Velvet Wishlist' : 'Removed from Wishlist');
+      showToast(liked ? 'Saved to your Pink Silk Wishlist' : 'Removed from Wishlist');
     });
   });
 
@@ -218,10 +311,10 @@
   const studioAddBtn = document.getElementById('studioAddBtn');
 
   let activeStudioShade = {
-    id: 'studio-velvet-rose-808',
-    name: 'Velvet Rose 808',
-    price: 32,
-    image: 'images/product-lipbutter.jpg',
+    id: 'studio-fatima-pink-rose',
+    name: 'Studio Shade — Fatima Pink Rose',
+    price: 36,
+    image: 'images/lip-combo-kit.svg',
   };
 
   document.querySelectorAll('.studio-shade-btn').forEach((btn) => {
@@ -231,19 +324,19 @@
 
       const { name, color, soft, finish, desc, price } = btn.dataset;
       if (studioStage) {
-        studioStage.style.setProperty('--active-shade', color || '#C86D7B');
-        studioStage.style.setProperty('--active-shade-soft', soft || '#F6D5DC');
+        studioStage.style.setProperty('--active-shade', color || '#D96E88');
+        studioStage.style.setProperty('--active-shade-soft', soft || '#FCE2EA');
       }
       if (studioFinishPill) studioFinishPill.textContent = finish || '';
       if (studioDesc) studioDesc.textContent = desc || '';
       if (studioSelectedName) studioSelectedName.textContent = name || '';
-      if (studioPrice) studioPrice.textContent = price || '32';
+      if (studioPrice) studioPrice.textContent = price || '36';
 
       activeStudioShade = {
         id: `studio-${(name || 'shade').toLowerCase().replace(/\s+/g, '-')}`,
         name: `Studio Shade — ${name}`,
-        price: Number(price || 32),
-        image: 'images/product-lipbutter.jpg',
+        price: Number(price || 36),
+        image: 'images/lip-combo-kit.svg',
       };
     });
   });
@@ -276,7 +369,7 @@
     });
   });
 
-  // 12. Velvet Shopping Bag Drawer State
+  // 12. Pink Silk Shopping Bag Drawer State
   const bag = [];
   const bagTrigger = document.getElementById('bagTrigger');
   const bagDrawer = document.getElementById('bagDrawer');
@@ -294,7 +387,10 @@
     drawerBackdrop?.classList.toggle('is-open', open);
   };
 
-  bagTrigger?.addEventListener('click', () => toggleBag(true));
+  bagTrigger?.addEventListener('click', () => {
+    closeMenu();
+    toggleBag(true);
+  });
   bagClose?.addEventListener('click', () => toggleBag(false));
   drawerBackdrop?.addEventListener('click', () => toggleBag(false));
 
@@ -303,10 +399,11 @@
   document.querySelectorAll('.quick-add-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const card = btn.closest('.product-card');
-      const activeShade = card?.querySelector('.swatch.is-active')?.dataset.shade || 'Signature';
+      const activeShade = card?.querySelector('.swatch.is-active')?.dataset.shade;
+      const label = activeShade ? `${btn.dataset.name} (${activeShade})` : btn.dataset.name;
       addToBag({
-        id: `${btn.dataset.id}-${activeShade}`,
-        name: `${btn.dataset.name} (${activeShade})`,
+        id: `${btn.dataset.id}-${activeShade || 'default'}`,
+        name: label,
         price: Number(btn.dataset.price),
         image: btn.dataset.image,
       });
@@ -349,8 +446,8 @@
     if (bag.length === 0) {
       bagItemsEl.innerHTML = `
         <div class="bag-empty">
-          <p>Your velvet bag is currently empty.</p>
-          <a href="#bestsellers" class="btn btn--ghost" id="bagExploreBtnDynamic">Explore Icons</a>
+          <p>Your pink silk bag is currently empty.</p>
+          <a href="#bestsellers" class="btn btn--ghost" id="bagExploreBtnDynamic">Explore Lip Combos</a>
         </div>
       `;
       document.getElementById('bagExploreBtnDynamic')?.addEventListener('click', () => toggleBag(false));
@@ -397,16 +494,27 @@
 
   checkoutBtn?.addEventListener('click', () => {
     if (bag.length === 0) {
-      showToast('Add a shade to your bag first');
+      showToast('Add a lip combo or shade to your bag first');
       return;
     }
-    showToast('Velvet Order Confirmed — Thank you for glowing with us!');
+    showToast('Fatima Cosmetic Order Confirmed — Thank you for glowing with us!');
     bag.length = 0;
     renderBag();
     toggleBag(false);
   });
 
-  // 13. VIP Newsletter Drop Club
+  // 13. Copy Gmail Contact & VIP Drop Club
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  copyEmailBtn?.addEventListener('click', async () => {
+    const email = 'ftimfatima85@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      // Clipboard fallback ignored if blocked
+    }
+    showToast(`Copied ${email}`);
+  });
+
   const vipForm = document.getElementById('vipForm');
   const vipEmail = document.getElementById('vipEmail');
   const vipFeedback = document.getElementById('vipFeedback');
@@ -416,7 +524,7 @@
     const email = vipEmail?.value.trim();
     if (!email) return;
     if (vipFeedback) {
-      vipFeedback.textContent = `Welcome to the Atelier, ${email}. Your 15% code is KYLIEVELVET15.`;
+      vipFeedback.textContent = `Welcome to Fatima Cosmetic, ${email}. Your 15% code is FATIMAVELVET15.`;
     }
     vipForm.reset();
     showToast('Unlocked 15% VIP Drop Access!');
