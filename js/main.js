@@ -355,7 +355,7 @@
     id: 'studio-fatima-pink-rose',
     name: 'Studio Shade — Fatima Pink Rose',
     price: 35,
-    image: 'images/lip-combo-kit.svg',
+    image: 'images/real-rosegold-lipstick.jpg',
   };
 
   document.querySelectorAll('.studio-shade-btn').forEach((btn) => {
@@ -377,7 +377,7 @@
         id: `studio-${(name || 'shade').toLowerCase().replace(/\s+/g, '-')}`,
         name: `Studio Shade — ${name}`,
         price: Number(price || 35),
-        image: 'images/lip-combo-kit.svg',
+        image: 'images/real-rosegold-lipstick.jpg',
       };
     });
   });
