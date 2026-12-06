@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Product Details — FATIMA COSMETICS</title>
+  <meta name="description" content="Explore Fatima Cosmetics product details, shades, ingredients, pricing, and branded packaging." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="product-detail-page">
+  <!-- Falling Winter Ice Crystals Canvas -->
+  <canvas id="winterIceCanvas" class="winter-ice-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Light-Pink Shipping Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-bar__track">
+      <span>free shipping with orders over $40</span>
+      <span class="dot">&#10052;</span>
+      <span>fatima cosmetics &bull; every package stamped with love</span>
+      <span class="dot">&#10052;</span>
+      <span>contact: ftimfatima85@gmail.com</span>
+      <span class="dot">&#10052;</span>
+      <span>free shipping with orders over $40</span>
+      <span class="dot">&#10052;</span>
+      <span>fatima cosmetics &bull; every package stamped with love</span>
+      <span class="dot">&#10052;</span>
+      <span>contact: ftimfatima85@gmail.com</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Fatima Cosmetics Home">
+        <span class="brand-logo__main">FATIMA COSMETICS</span>
+        <span class="brand-logo__tag">WINTER SILK EDITION</span>
+      </a>
+
+      <nav class="nav-group nav-group--center" aria-label="Primary Navigation">
+        <a href="index.html#gift-guide" class="nav-link">gift guide</a>
+        <a href="index.html#women-muses" class="nav-link">women</a>
+        <a href="index.html#shade-studio" class="nav-link">shade studio</a>
+        <a href="index.html#contact" class="nav-link">contact</a>
+      </nav>
+
+      <div class="header-right-actions">
+        <button class="bag-trigger magnetic-btn" id="bagTrigger" type="button" aria-label="Open Shopping Bag">
+          <span class="bag-trigger__text">bag</span>
+          <span class="bag-trigger__count" id="bagCount">0</span>
+        </button>
+
+        <button class="hamburger-btn" id="mobileMenuBtn" type="button" aria-label="Open Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html" class="mobile-drawer__link">winter snowglobe home</a>
+      <a href="index.html#gift-guide" class="mobile-drawer__link">all cosmetics gift guide</a>
+      <a href="index.html#women-muses" class="mobile-drawer__link">women makeup looks</a>
+      <a href="index.html#shade-studio" class="mobile-drawer__link">shade studio</a>
+      <a href="index.html#contact" class="mobile-drawer__link">contact us</a>
+      <a href="mailto:ftimfatima85@gmail.com" class="mobile-drawer__email">ftimfatima85@gmail.com</a>
+    </div>
+  </header>
+
+  <main class="pdp-main">
+    <div class="container">
+      <div class="pdp-topbar">
+        <div class="breadcrumb-line">
+          <a href="index.html">home</a> <span>/</span>
+          <a href="index.html#gift-guide">gift guide</a> <span>/</span>
+          <strong id="pdpBreadcrumb">cosmetic</strong>
+        </div>
+        <a href="index.html#gift-guide" class="btn btn--ghost pdp-back-btn">&larr; back to all cosmetics</a>
+      </div>
+
+      <!-- Full Product Showcase Grid -->
+      <section class="pdp-showcase">
+        <div class="pdp-gallery">
+          <div class="modal-flip-card pdp-flip-card" id="pdpFlipCard">
+            <div class="modal-flip-face modal-flip-face--front">
+              <img id="pdpImage" src="images/lip-combo-kit.svg" alt="" />
+            </div>
+            <div class="modal-flip-face modal-flip-face--back">
+              <div class="pack-back-label">
+                <span class="pack-back-brand">FATIMA COSMETICS</span>
+                <span class="pack-back-sub">PINK SILK ATELIER &bull; WINTER EDITION</span>
+                <h4 id="pdpBackTitle">Cosmetic Name</h4>
+                <p>Vegan &bull; Cruelty-Free &bull; Dermatologist Tested</p>
+                <div class="pack-back-section">
+                  <strong>HOW TO APPLY</strong>
+                  <p id="pdpBackHowTo"></p>
+                </div>
+                <div class="pack-back-section">
+                  <strong>KEY INGREDIENTS</strong>
+                  <p id="pdpBackIngredients"></p>
+                </div>
+                <div class="pack-back-footer">
+                  <span>NET WT. FULL SIZE</span>
+                  <span>FTIMFATIMA85@GMAIL.COM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="modal-flip-btn" id="pdpFlipBtn" type="button">
+            <span>&#8635;</span>
+            <span id="pdpFlipText">view back packaging (fatima cosmetics)</span>
+          </button>
+        </div>
+
+        <div class="pdp-details">
+          <span class="modal-badge" id="pdpBadge">NEW</span>
+          <div class="modal-rating" id="pdpRating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(38 reviews)</span></div>
+          <h1 class="pdp-title" id="pdpTitle">Cosmetic Product</h1>
+          <div class="pdp-price" id="pdpPrice">$35</div>
+
+          <p class="pdp-desc" id="pdpDesc"></p>
+
+          <div class="modal-highlights" id="pdpHighlights"></div>
+
+          <div class="modal-shades-wrap">
+            <p class="modal-shade-label">Shade: <strong id="pdpShadeName">Fatima Pink Rose</strong></p>
+            <div class="swatch-row" id="pdpSwatches"></div>
+          </div>
+
+          <div class="modal-actions">
+            <div class="modal-qty">
+              <button type="button" id="pdpQtyDec" aria-label="Decrease quantity">-</button>
+              <span id="pdpQtyVal">1</span>
+              <button type="button" id="pdpQtyInc" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn--primary modal-add-btn" id="pdpAddBtn">
+              add to bag &mdash; <span id="pdpAddPrice">$35</span>
+            </button>
+          </div>
+
+          <!-- Dedicated Explanation Accordion Cards -->
+          <div class="pdp-info-cards">
+            <div class="pdp-info-box">
+              <h3>how to apply</h3>
+              <p id="pdpHowToText"></p>
+            </div>
+            <div class="pdp-info-box">
+              <h3>key ingredients &amp; formula</h3>
+              <p id="pdpIngredientsText"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- More Fatima Cosmetics -->
+      <section class="pdp-related">
+        <div class="section-header">
+          <span class="section-eyebrow">explore more</span>
+          <h2 class="section-title">More From <em>Fatima Cosmetics</em></h2>
+        </div>
+        <div class="product-grid" id="pdpRelatedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo__main">FATIMA COSMETICS</span>
+        <span class="brand-logo__tag">WINTER SILK ATELIER</span>
+        <p>Vegan, cruelty-free cosmetics &bull; <a href="mailto:ftimfatima85@gmail.com" class="footer-mail">ftimfatima85@gmail.com</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">home</a>
+        <a href="index.html#gift-guide">gift guide</a>
+        <a href="index.html#women-muses">women</a>
+        <a href="index.html#contact">contact</a>
+      </div>
+      <div class="footer-copy">
+        <span>&copy; 2026 FATIMA COSMETICS. ALL RIGHTS RESERVED.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="bag-drawer__header">
+      <h3>Your Pink Silk Bag</h3>
+      <button class="bag-close" id="bagClose" type="button" aria-label="Close Bag">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingMessage">Add $40 for free shipping</p>
+      <div class="shipping-meter__bar"><span id="shippingBar"></span></div>
+    </div>
+
+    <div class="bag-items" id="bagItems"></div>
+
+    <div class="bag-drawer__footer">
+      <div class="bag-subtotal">
+        <span>Subtotal</span>
+        <strong id="bagSubtotal">$0</strong>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn" type="button">checkout experience</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

@@ -31,7 +31,7 @@
     <polygon points="24,0 16,28 32,28" fill="#C94A6C"/>
     <rect x="6" y="66" width="36" height="450" rx="8" fill="url(#penBody)" stroke="#FFFFFF" stroke-width="2"/>
     <rect x="6" y="472" width="36" height="46" rx="6" fill="url(#roseGold)"/>
-    <text x="24" y="295" text-anchor="middle" transform="rotate(-90 24 295)" font-family="Georgia, serif" font-size="14" letter-spacing="4" fill="#6F2B40">FATIMA COSMETICS</text>
+    <text x="24" y="295" text-anchor="middle" transform="rotate(-90 24 295)" font-family="Georgia, serif" font-size="14" letter-spacing="4" font-weight="700" fill="#6F2B40">FATIMA COSMETICS</text>
   </g>
 
   <!-- Lip Pen 2 -->
@@ -40,6 +40,6 @@
     <polygon points="24,0 16,28 32,28" fill="#E1819B"/>
     <rect x="6" y="66" width="36" height="440" rx="8" fill="#FFFFFF" stroke="#F4CAD7" stroke-width="2"/>
     <rect x="6" y="462" width="36" height="46" rx="6" fill="url(#roseGold)"/>
-    <text x="24" y="290" text-anchor="middle" transform="rotate(-90 24 290)" font-family="Georgia, serif" font-size="14" letter-spacing="4" fill="#8C3952">PRECISION LIP PEN</text>
+    <text x="24" y="290" text-anchor="middle" transform="rotate(-90 24 290)" font-family="Georgia, serif" font-size="14" letter-spacing="4" font-weight="700" fill="#8C3952">FATIMA COSMETICS</text>
   </g>
 </svg>

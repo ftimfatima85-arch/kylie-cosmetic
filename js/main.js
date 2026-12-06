@@ -1,249 +1,15 @@
 /* ==========================================================================
-   FATIMA COSMETICS — Catalog Data, Product Modal, 3D Back Flip & Winter Snow
+   FATIMA COSMETICS — Homepage Motion, Catalog Grid & Persistent Bag
    ========================================================================== */
 
 (() => {
   const body = document.body;
   const preloader = document.getElementById('preloader');
   const preloaderProgress = document.getElementById('preloaderProgress');
+  const CATALOG = window.FATIMA_CATALOG || [];
+  const BAG_STORE = window.FATIMA_BAG;
 
-  // --------------------------------------------------------------------------
-  // 1. Verified Cosmetics Catalog (Every Cosmetic Has Full Data, Price & Back Label)
-  // --------------------------------------------------------------------------
-  const CATALOG = [
-    {
-      id: 'matte-lip-kit',
-      name: 'matte lip kit',
-      price: 35,
-      badge: 'new',
-      rating: 5,
-      reviews: 38,
-      categories: ['combos', '30-to-60'],
-      image: 'images/lip-combo-kit.svg',
-      shortDesc: 'matte liquid lipstick + precision lip liner combo.',
-      fullDesc:
-        'Our signature ready-to-go lip routine pairing a full-size velvety Matte Liquid Lipstick and an ultra-creamy Precision Lip Liner for sculpted, long-lasting wear without drying.',
-      highlights: ['8H+ smudge-resistant', 'matching lip liner included', '100% vegan'],
-      howTo: 'Outline and shape lips with the Precision Lip Liner, then fill seamlessly with one glide of Matte Liquid Lipstick.',
-      ingredients: 'Jojoba Seed Oil, Vitamin E, Soft-Focus Mineral Pigments, Candelilla Wax.',
-      shades: [
-        { name: 'Fatima Pink Rose', hex: '#DC6D89' },
-        { name: 'Posie Berry', hex: '#B84C68' },
-        { name: 'Candy Pink', hex: '#E89DB0' },
-        { name: 'Dolce Cocoa', hex: '#9B3D4E' },
-      ],
-    },
-    {
-      id: 'sculpt-contour-stick',
-      name: 'sculpting cream contour',
-      price: 29,
-      badge: 'new',
-      rating: 5,
-      reviews: 24,
-      categories: ['contour-brushes', 'under-30'],
-      image: 'images/contour-stick.svg',
-      shortDesc: 'blendable pink-silk cream contour wand for soft definition.',
-      fullDesc:
-        'An effortless, weightless cream contour stick engineered to sculpt cheekbones, jawline, and nose bridge with a velvety second-skin finish that never streaks.',
-      highlights: ['buildable warm shadows', 'blends in seconds', 'shea & squalane'],
-      howTo: 'Swipe beneath cheekbones, along the hairline, and jawline, then buff upward using the Fatima Angled Contour Brush.',
-      ingredients: 'Plant Squalane, Shea Butter, Kaolin Velvet Clay, Vitamin E.',
-      shades: [
-        { name: 'Sculpt Mocha', hex: '#A67461' },
-        { name: 'Soft Latte', hex: '#C69580' },
-        { name: 'Deep Espresso', hex: '#7F5243' },
-      ],
-    },
-    {
-      id: 'pink-silk-brushes',
-      name: 'pink silk pro brush trio',
-      price: 42,
-      badge: 'bestseller',
-      rating: 5,
-      reviews: 31,
-      categories: ['contour-brushes', 'brushes', '30-to-60'],
-      image: 'images/brushes-set.svg',
-      shortDesc: 'kabuki, angled contour & precision lip brushes.',
-      fullDesc:
-        'Three cloud-soft synthetic brushes featuring custom Fatima Cosmetics pearl-pink handles and rose-gold ferrules for flawless cream contour, blush, and lip blending.',
-      highlights: ['ultra-plush vegan bristles', 'zero shedding', 'contour + lip + powder'],
-      howTo: 'Use the angled brush for cream contour, kabuki brush for blush/powder, and detail brush to diffuse lip edges.',
-      ingredients: '100% Cruelty-Free Micro-Silk Synthetic Fibers, Rose-Gold Aluminum Ferrule.',
-      shades: [
-        { name: 'Pearl Pink Set', hex: '#F0B1C4' },
-        { name: 'Rose Gold Edit', hex: '#D98CA3' },
-      ],
-    },
-    {
-      id: 'precision-lip-pen',
-      name: 'precision pout lip pen',
-      price: 19,
-      badge: 'new',
-      rating: 5,
-      reviews: 44,
-      categories: ['lip-pens', 'combos', 'under-30'],
-      image: 'images/lip-pen.svg',
-      shortDesc: 'creamy lip pen for crisp lip shaping & fullness.',
-      fullDesc:
-        'Sculpt, define, and contour effortlessly with our creamy Precision Pout Lip Pen. Delivers smooth, non-tugging color payoff that prevents lipstick feathering all day.',
-      highlights: ['ultra-precise tip', '24H comfortable hold', 'pairs with all lipsticks'],
-      howTo: 'Trace naturally along the lip line and slightly overdraw the Cupid’s bow before layering lipstick or gloss.',
-      ingredients: 'Meadowfoam Seed Oil, Jojoba Esters, Micro-Milled Rose Pigments.',
-      shades: [
-        { name: 'Pink Petal Pen', hex: '#CF5778' },
-        { name: 'Blush Nude Pen', hex: '#E1819B' },
-        { name: 'Cocoa Rose Pen', hex: '#8F4B58' },
-      ],
-    },
-    {
-      id: 'lip-liner-butter-duo',
-      name: 'lip liner & butter duo',
-      price: 28,
-      badge: 'new',
-      rating: 5,
-      reviews: 17,
-      categories: ['combos', 'lipsticks', 'under-30'],
-      image: 'images/product-lipbutter.jpg',
-      shortDesc: 'sculpted lips & 12-hour winter butter hydration.',
-      fullDesc:
-        'A holiday-ready duo combining a conditioning Peptide Lip Butter enriched with jojoba oil and a silky lip liner for plump, winter-proof pink shine.',
-      highlights: ['12-hour moisture', 'jojoba & tri-peptides', 'holiday gift duo'],
-      howTo: 'Define lip borders with the liner, then glide Peptide Lip Butter over lips for plush hydration.',
-      ingredients: 'Jojoba Oil, Tri-Peptide Complex, Shea Butter, Hyaluronic Spheres.',
-      shades: [
-        { name: 'Toasted Marshmallow', hex: '#E8B3BF' },
-        { name: 'Velvet Rose 808', hex: '#C86D7B' },
-        { name: 'Pink Sugar', hex: '#DDA0A7' },
-      ],
-    },
-    {
-      id: 'couture-velvet-lipstick',
-      name: 'couture velvet lipstick',
-      price: 22,
-      badge: 'bestseller',
-      rating: 5,
-      reviews: 52,
-      categories: ['lipsticks', 'under-30'],
-      image: 'images/lipstick-bullet.jpg',
-      shortDesc: 'creamy high-pigment velvet bullet lipstick.',
-      fullDesc:
-        'Rich one-swipe velvet pigment cushioned with botanical oils so lips stay plush, smooth, and luminous without cracking.',
-      highlights: ['one-swipe coverage', 'soft demi-matte finish', 'non-drying'],
-      howTo: 'Apply directly from the sculpted bullet onto bare or lined lips; blot once for a blurred silk stain.',
-      ingredients: 'Sweet Almond Oil, Rosehip Extract, Velvet Elastomers.',
-      shades: [
-        { name: 'Ruby Cashmere', hex: '#B9344C' },
-        { name: 'Blush Velvet', hex: '#D9738A' },
-        { name: 'Plum Satin', hex: '#8E3B46' },
-      ],
-    },
-    {
-      id: 'silk-velvet-blush',
-      name: 'silk velvet pressed blush',
-      price: 26,
-      badge: 'new',
-      rating: 5,
-      reviews: 33,
-      categories: ['blush', 'under-30'],
-      image: 'images/velvet-blush.svg',
-      shortDesc: 'duo blush compact stamped fatima cosmetics.',
-      fullDesc:
-        'Ultra-finely milled velvety cheek color that delivers a soft-focus rosy flush with buildable coverage and zero fallout.',
-      highlights: ['twin rose shades', 'velvet-matte silk', 'built-in compact mirror'],
-      howTo: 'Swirl a fluffy blush brush across either pan and sweep upward over the apples of the cheeks.',
-      ingredients: 'Silk Mica, Squalane, Rosehip Oil, Vitamin E.',
-      shades: [
-        { name: 'Pink Blossom Duo', hex: '#DF738F' },
-        { name: 'Winter Rose Flush', hex: '#F1A7B8' },
-        { name: 'Mauve Silk', hex: '#C65473' },
-      ],
-    },
-    {
-      id: 'lash-volume-mascara',
-      name: 'lash silk volume mascara',
-      price: 24,
-      badge: 'new',
-      rating: 5,
-      reviews: 29,
-      categories: ['mascara', 'under-30'],
-      image: 'images/volume-mascara.svg',
-      shortDesc: 'fluffy lift, curl & weightless lash volume.',
-      fullDesc:
-        'Clean, flake-free lengthening and volumizing mascara in a pearl-pink Fatima Cosmetics tube that separates and lifts every single lash.',
-      highlights: ['12H smudge-proof', 'clean lash peptides', 'curved volume wand'],
-      howTo: 'Wiggle the sculpted bristle wand from lash root to tip; layer a second coat for dramatic flutter.',
-      ingredients: 'Carnauba Wax, Lash Conditioning Peptides, Panthenol (Pro-Vitamin B5).',
-      shades: [
-        { name: 'Obsidian Silk Black', hex: '#2F1921' },
-        { name: 'Espresso Brown', hex: '#5D3542' },
-      ],
-    },
-    {
-      id: 'hybrid-blush-lip-set',
-      name: 'hybrid blush & lip set',
-      price: 30,
-      badge: 'holiday set',
-      rating: 5,
-      reviews: 19,
-      categories: ['combos', '30-to-60'],
-      image: 'images/lipstick-pink.jpg',
-      shortDesc: 'pink silk palette, velvet lip & brush gift set.',
-      fullDesc:
-        'Complete rosy glow kit pairing radiant cheek blush tones with a matching pink velvet lipstick in a winter gift presentation.',
-      highlights: ['cheek & lip match', 'soft satin radiance', 'gift-ready set'],
-      howTo: 'Sweep blush across high cheekbones with a soft brush, then tap matching lipstick onto lips.',
-      ingredients: 'Squalane, Silk Mica, Botanical Rose Extract.',
-      shades: [
-        { name: 'Winter Kissed Pink', hex: '#DE6D85' },
-        { name: 'Rose Bloom', hex: '#F0A3B5' },
-      ],
-    },
-    {
-      id: 'skin-tint-elixir',
-      name: 'skin tint blurring elixir',
-      price: 38,
-      badge: 'second skin',
-      rating: 5,
-      reviews: 27,
-      categories: ['skin', '30-to-60'],
-      image: 'images/product-foundation.jpg',
-      shortDesc: 'light-to-medium breathable satin complexion veil.',
-      fullDesc:
-        'Weightless blurring elixir that evens skin tone and softens pores while letting your natural luminosity shine through.',
-      highlights: ['12H breathable wear', 'hydrating hyaluronic acid', 'buildable veil'],
-      howTo: 'Blend 2–3 drops across the face using fingertips or a Fatima Kabuki Brush.',
-      ingredients: 'Hyaluronic Acid, Niacinamide, Plant Squalane.',
-      shades: [
-        { name: 'Porcelain Silk', hex: '#F2D5D9' },
-        { name: 'Warm Honey', hex: '#DFB09B' },
-        { name: 'Golden Tan', hex: '#B37D68' },
-      ],
-    },
-    {
-      id: 'rose-quartz-serum',
-      name: 'rose quartz glow serum',
-      price: 42,
-      badge: 'frosted glow',
-      rating: 5,
-      reviews: 21,
-      categories: ['skin', '30-to-60'],
-      image: 'images/product-serum.jpg',
-      shortDesc: 'frosted glass-skin peptide dew drops.',
-      fullDesc:
-        'A light-reflecting peptide glow serum that protects skin against dry winter air while creating a glass-silk makeup base.',
-      highlights: ['winter barrier shield', 'peptide complex', 'instant glass dew'],
-      howTo: 'Press 2 drops onto clean skin before makeup or tap onto cheekbones as a dewy highlighter.',
-      ingredients: 'Rose Water, Multi-Peptides, Glycerin, Botanical Squalane.',
-      shades: [
-        { name: 'Ice Dew Pink', hex: '#F4C8D2' },
-        { name: 'Snow Pearl', hex: '#F7E1E6' },
-      ],
-    },
-  ];
-
-  // --------------------------------------------------------------------------
-  // 2. Winter Ice Small Falling Crystals Canvas
-  // --------------------------------------------------------------------------
+  // 1. Winter Ice Small Falling Crystals Canvas
   const iceCanvas = document.getElementById('winterIceCanvas');
   if (iceCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = iceCanvas.getContext('2d');
@@ -313,12 +79,10 @@
     requestAnimationFrame(renderWinterIce);
   }
 
-  // --------------------------------------------------------------------------
-  // 3. Soft Pink Silk Preloader
-  // --------------------------------------------------------------------------
+  // 2. Soft Pink Silk Preloader
   let loadPct = 0;
   const loadTimer = setInterval(() => {
-    loadPct = Math.min(100, loadPct + Math.floor(Math.random() * 26) + 18);
+    loadPct = Math.min(100, loadPct + Math.floor(Math.random() * 28) + 20);
     if (preloaderProgress) preloaderProgress.style.width = `${loadPct}%`;
     if (loadPct >= 100) {
       clearInterval(loadTimer);
@@ -326,13 +90,11 @@
         preloader?.classList.add('is-done');
         body.classList.remove('is-loading');
         body.classList.add('is-ready');
-      }, 220);
+      }, 200);
     }
-  }, 80);
+  }, 75);
 
-  // --------------------------------------------------------------------------
-  // 4. Custom Pointer Cursor (Desktop)
-  // --------------------------------------------------------------------------
+  // 3. Custom Pointer Cursor (Desktop)
   const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
   const cursorLabel = document.getElementById('cursorLabel');
@@ -364,15 +126,11 @@
         if (cursorLabel) cursorLabel.textContent = el.dataset.cursor || '';
         cursorRing.classList.add('is-labeled');
       });
-      el.addEventListener('mouseleave', () => {
-        cursorRing.classList.remove('is-labeled');
-      });
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-labeled'));
     });
   }
 
-  // --------------------------------------------------------------------------
-  // 5. Sticky Header, Hamburger Menu & Scroll Ring
-  // --------------------------------------------------------------------------
+  // 4. Sticky Header, Hamburger Menu & Scroll Ring
   const siteHeader = document.getElementById('siteHeader');
   const scrollTopBtn = document.getElementById('scrollTopBtn');
   const scrollRing = document.getElementById('scrollProgressRing');
@@ -419,9 +177,7 @@
     }
   });
 
-  // --------------------------------------------------------------------------
-  // 6. Scroll Reveal Observer
-  // --------------------------------------------------------------------------
+  // 5. Scroll Reveal Observer
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -434,9 +190,7 @@
   );
   document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
-  // --------------------------------------------------------------------------
-  // 7. Gift Guide Product Grid Renderer (Filter, Sort, 3D Back Flip, Click Modal)
-  // --------------------------------------------------------------------------
+  // 6. Gift Guide Product Grid — Clicking Picture Navigates Directly Inside product.html
   const productGrid = document.getElementById('productGrid');
   const giftCount = document.getElementById('giftCount');
   const sortSelect = document.getElementById('sortSelect');
@@ -461,21 +215,22 @@
     }
 
     productGrid.innerHTML = items
-      .map(
-        (p) => `
+      .map((p) => {
+        const detailHref = `product.html?id=${encodeURIComponent(p.id)}`;
+        return `
       <article class="product-card" data-product-id="${p.id}">
         <div class="product-card__media-wrap">
           <button type="button" class="flip-chip-btn" data-flip="${p.id}" aria-label="Flip ${p.name} to view Fatima Cosmetics back label">back &#8635;</button>
           <span class="product-badge">${p.badge}</span>
 
           <div class="product-card__flip">
-            <!-- Front Product Photo -->
-            <div class="product-card__face product-card__face--front" data-open-modal="${p.id}">
+            <!-- Front Picture Navigates Directly Inside Dedicated Product Page -->
+            <a href="${detailHref}" class="product-card__face product-card__face--front" aria-label="Open ${p.name} details and price">
               <img src="${p.image}" alt="${p.name}" class="product-card__img" />
-            </div>
+            </a>
 
-            <!-- Back Label Stamped FATIMA COSMETICS -->
-            <div class="product-card__face product-card__face--back" data-open-modal="${p.id}">
+            <!-- Back Packaging Face Stamped FATIMA COSMETICS -->
+            <a href="${detailHref}" class="product-card__face product-card__face--back" aria-label="Open ${p.name} details">
               <div>
                 <div class="card-back-brand">FATIMA COSMETICS</div>
                 <h4 class="card-back-title">${p.name}</h4>
@@ -485,12 +240,12 @@
                 <span>VEGAN &bull; CLEAN</span>
                 <span>$${p.price}</span>
               </div>
-            </div>
+            </a>
           </div>
         </div>
 
         <div class="product-stars" aria-label="${p.rating} out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(${p.reviews})</span></div>
-        <button type="button" class="product-title-btn" data-open-modal="${p.id}">${p.name}</button>
+        <a href="${detailHref}" class="product-title-btn">${p.name}</a>
         <p class="product-sub">${p.shortDesc}</p>
 
         <div class="product-bottom-row">
@@ -509,14 +264,13 @@
 
         <div class="card-btn-row">
           <button type="button" class="card-add-btn" data-quick-add="${p.id}">+ add &mdash; $${p.price}</button>
-          <button type="button" class="card-info-btn" data-open-modal="${p.id}">details</button>
+          <a href="${detailHref}" class="card-info-btn">view inside</a>
         </div>
       </article>
-    `
-      )
+    `;
+      })
       .join('');
 
-    // Wire Swatch selection
     productGrid.querySelectorAll('.product-card').forEach((card) => {
       card.querySelectorAll('.swatch').forEach((sw) => {
         sw.addEventListener('click', (e) => {
@@ -527,9 +281,9 @@
       });
     });
 
-    // Wire 3D Back Flip
     productGrid.querySelectorAll('[data-flip]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
+        e.preventDefault();
         e.stopPropagation();
         const card = btn.closest('.product-card');
         const flipped = card?.classList.toggle('is-flipped');
@@ -537,7 +291,6 @@
       });
     });
 
-    // Wire Quick Add
     productGrid.querySelectorAll('[data-quick-add]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -551,14 +304,6 @@
           price: product.price,
           image: product.image,
         });
-      });
-    });
-
-    // Wire Click Any Picture/Title/Details -> Open Detailed Cosmetic Modal
-    productGrid.querySelectorAll('[data-open-modal]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const product = CATALOG.find((item) => item.id === el.dataset.openModal);
-        if (product) openProductModal(product);
       });
     });
   }
@@ -581,9 +326,7 @@
   });
 
   document.querySelectorAll('[data-jump-filter]').forEach((link) => {
-    link.addEventListener('click', () => {
-      applyFilter(link.dataset.jumpFilter || 'all');
-    });
+    link.addEventListener('click', () => applyFilter(link.dataset.jumpFilter || 'all'));
   });
 
   sortSelect?.addEventListener('change', (e) => {
@@ -597,137 +340,7 @@
 
   renderCatalog();
 
-  // --------------------------------------------------------------------------
-  // 8. Interactive Product Detail Modal (Full Explaining Text, Price & Back Label)
-  // --------------------------------------------------------------------------
-  const productModal = document.getElementById('productModal');
-  const productModalBackdrop = document.getElementById('productModalBackdrop');
-  const modalCloseBtn = document.getElementById('modalCloseBtn');
-  const modalFlipCard = document.getElementById('modalFlipCard');
-  const modalFlipBtn = document.getElementById('modalFlipBtn');
-  const modalFlipBtnText = document.getElementById('modalFlipBtnText');
-
-  const modalImage = document.getElementById('modalImage');
-  const modalBadge = document.getElementById('modalBadge');
-  const modalRating = document.getElementById('modalRating');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalPrice = document.getElementById('modalPrice');
-  const modalDesc = document.getElementById('modalDesc');
-  const modalHighlights = document.getElementById('modalHighlights');
-  const modalShadeName = document.getElementById('modalShadeName');
-  const modalSwatches = document.getElementById('modalSwatches');
-  const modalBackTitle = document.getElementById('modalBackTitle');
-  const modalBackHowTo = document.getElementById('modalBackHowTo');
-  const modalBackIngredients = document.getElementById('modalBackIngredients');
-  const modalQtyVal = document.getElementById('modalQtyVal');
-  const modalAddPrice = document.getElementById('modalAddPrice');
-  const modalAddBtn = document.getElementById('modalAddBtn');
-
-  let modalProduct = null;
-  let modalSelectedShade = '';
-  let modalQty = 1;
-
-  function openProductModal(product) {
-    modalProduct = product;
-    modalSelectedShade = product.shades[0].name;
-    modalQty = 1;
-
-    modalFlipCard?.classList.remove('is-flipped');
-    if (modalFlipBtnText) modalFlipBtnText.textContent = 'view back packaging (fatima cosmetics)';
-
-    if (modalImage) {
-      modalImage.src = product.image;
-      modalImage.alt = product.name;
-    }
-    if (modalBadge) modalBadge.textContent = product.badge;
-    if (modalRating) modalRating.innerHTML = `&#9733;&#9733;&#9733;&#9733;&#9733; <span>(${product.reviews} reviews)</span>`;
-    if (modalTitle) modalTitle.textContent = product.name;
-    if (modalPrice) modalPrice.textContent = `$${product.price}`;
-    if (modalDesc) modalDesc.textContent = product.fullDesc;
-    if (modalHighlights) {
-      modalHighlights.innerHTML = product.highlights.map((h) => `<span>${h}</span>`).join('');
-    }
-    if (modalBackTitle) modalBackTitle.textContent = product.name;
-    if (modalBackHowTo) modalBackHowTo.textContent = product.howTo;
-    if (modalBackIngredients) modalBackIngredients.textContent = product.ingredients;
-    if (modalShadeName) modalShadeName.textContent = modalSelectedShade;
-    if (modalQtyVal) modalQtyVal.textContent = '1';
-    if (modalAddPrice) modalAddPrice.textContent = `$${product.price}`;
-
-    if (modalSwatches) {
-      modalSwatches.innerHTML = product.shades
-        .map(
-          (s, i) => `
-        <button type="button" class="swatch ${i === 0 ? 'is-active' : ''}"
-          style="--c:${s.hex}" data-shade="${s.name}" aria-label="${s.name}"></button>
-      `
-        )
-        .join('');
-
-      modalSwatches.querySelectorAll('.swatch').forEach((sw) => {
-        sw.addEventListener('click', () => {
-          modalSwatches.querySelectorAll('.swatch').forEach((x) => x.classList.remove('is-active'));
-          sw.classList.add('is-active');
-          modalSelectedShade = sw.dataset.shade || '';
-          if (modalShadeName) modalShadeName.textContent = modalSelectedShade;
-        });
-      });
-    }
-
-    productModal?.classList.add('is-open');
-    productModalBackdrop?.classList.add('is-open');
-    body.classList.add('modal-open');
-  }
-
-  function closeProductModal() {
-    productModal?.classList.remove('is-open');
-    productModalBackdrop?.classList.remove('is-open');
-    body.classList.remove('modal-open');
-  }
-
-  modalCloseBtn?.addEventListener('click', closeProductModal);
-  productModalBackdrop?.addEventListener('click', closeProductModal);
-
-  modalFlipBtn?.addEventListener('click', () => {
-    const flipped = modalFlipCard?.classList.toggle('is-flipped');
-    if (modalFlipBtnText) {
-      modalFlipBtnText.textContent = flipped
-        ? 'view front cosmetic photo'
-        : 'view back packaging (fatima cosmetics)';
-    }
-  });
-
-  document.getElementById('modalQtyDec')?.addEventListener('click', () => {
-    if (!modalProduct) return;
-    modalQty = Math.max(1, modalQty - 1);
-    if (modalQtyVal) modalQtyVal.textContent = String(modalQty);
-    if (modalAddPrice) modalAddPrice.textContent = `$${modalProduct.price * modalQty}`;
-  });
-
-  document.getElementById('modalQtyInc')?.addEventListener('click', () => {
-    if (!modalProduct) return;
-    modalQty += 1;
-    if (modalQtyVal) modalQtyVal.textContent = String(modalQty);
-    if (modalAddPrice) modalAddPrice.textContent = `$${modalProduct.price * modalQty}`;
-  });
-
-  modalAddBtn?.addEventListener('click', () => {
-    if (!modalProduct) return;
-    addToBag(
-      {
-        id: `${modalProduct.id}-${modalSelectedShade}`,
-        name: `${modalProduct.name} (${modalSelectedShade})`,
-        price: modalProduct.price,
-        image: modalProduct.image,
-      },
-      modalQty
-    );
-    closeProductModal();
-  });
-
-  // --------------------------------------------------------------------------
-  // 9. Interactive Shade Studio
-  // --------------------------------------------------------------------------
+  // 7. Interactive Shade Studio
   const studioStage = document.getElementById('studioStage');
   const studioFinishPill = document.getElementById('studioFinishPill');
   const studioDesc = document.getElementById('studioDesc');
@@ -779,7 +392,6 @@
 
   studioAddBtn?.addEventListener('click', () => addToBag(activeStudioShade));
 
-  // Women Muses Shop Buttons
   document.querySelectorAll('.quick-add-muse').forEach((btn) => {
     btn.addEventListener('click', () => {
       addToBag({
@@ -791,10 +403,8 @@
     });
   });
 
-  // --------------------------------------------------------------------------
-  // 10. Shopping Bag Drawer State
-  // --------------------------------------------------------------------------
-  const bag = [];
+  // 8. Persistent Shopping Bag Drawer State
+  let bag = BAG_STORE ? BAG_STORE.load() : [];
   const bagTrigger = document.getElementById('bagTrigger');
   const bagDrawer = document.getElementById('bagDrawer');
   const drawerBackdrop = document.getElementById('drawerBackdrop');
@@ -821,11 +431,9 @@
 
   function addToBag(product, qty = 1) {
     const existing = bag.find((item) => item.id === product.id);
-    if (existing) {
-      existing.qty += qty;
-    } else {
-      bag.push({ ...product, qty });
-    }
+    if (existing) existing.qty += qty;
+    else bag.push({ ...product, qty });
+    BAG_STORE?.save(bag);
     renderBag();
     bagCountEl?.classList.remove('is-bumped');
     void bagCountEl?.offsetWidth;
@@ -896,6 +504,7 @@
           if (bag[idx].qty <= 0) bag.splice(idx, 1);
         }
         if (action === 'remove') bag.splice(idx, 1);
+        BAG_STORE?.save(bag);
         renderBag();
       });
     });
@@ -907,14 +516,15 @@
       return;
     }
     showToast('Fatima Cosmetics Order Confirmed — Thank you!');
-    bag.length = 0;
+    bag = [];
+    BAG_STORE?.save(bag);
     renderBag();
     toggleBag(false);
   });
 
-  // --------------------------------------------------------------------------
-  // 11. Copy Gmail Contact & Rewards Form
-  // --------------------------------------------------------------------------
+  renderBag();
+
+  // 9. Copy Gmail Contact & Rewards Form
   document.getElementById('copyEmailBtn')?.addEventListener('click', async () => {
     const email = 'ftimfatima85@gmail.com';
     try {
@@ -939,9 +549,7 @@
     showToast('Unlocked 15% VIP Access!');
   });
 
-  // --------------------------------------------------------------------------
-  // 12. Toast Helper
-  // --------------------------------------------------------------------------
+  // 10. Toast Helper
   let toastTimeout;
   const toastEl = document.getElementById('toast');
   function showToast(message) {

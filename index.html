@@ -67,8 +67,8 @@
 
       <nav class="nav-group nav-group--center" aria-label="Primary Navigation">
         <a href="#gift-guide" class="nav-link">gift guide</a>
-        <a href="#gift-guide" class="nav-link" data-jump-filter="combos">lip combos</a>
-        <a href="#gift-guide" class="nav-link" data-jump-filter="contour-brushes">contour &amp; brushes</a>
+        <a href="#gift-guide" class="nav-link" data-jump-filter="blush">blush &amp; contour</a>
+        <a href="#gift-guide" class="nav-link" data-jump-filter="eyeshadow">eyes &amp; spray</a>
         <a href="#women-muses" class="nav-link">women</a>
         <a href="#shade-studio" class="nav-link">shade studio</a>
         <a href="#contact" class="nav-link">contact</a>
@@ -92,12 +92,15 @@
     <!-- Right-Aligned Glass Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#hero" class="mobile-drawer__link">winter snowglobe home</a>
-      <a href="#gift-guide" class="mobile-drawer__link">gift guide &amp; all cosmetics</a>
+      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="all">all cosmetics (14)</a>
       <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="combos">lip kits &amp; combos</a>
-      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="contour-brushes">contour &amp; brushes</a>
-      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="lip-pens">precision lip pens</a>
+      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="blush">blushes</a>
+      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="contour">contour</a>
+      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="eyeliner">eyeliner</a>
+      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="eyeshadow">eyeshadow</a>
+      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="setting-spray">setting spray</a>
+      <a href="#gift-guide" class="mobile-drawer__link" data-jump-filter="mascara">mascara</a>
       <a href="#women-muses" class="mobile-drawer__link">women makeup looks</a>
-      <a href="#shade-studio" class="mobile-drawer__link">shade studio</a>
       <a href="#contact" class="mobile-drawer__link">contact us</a>
       <a href="mailto:ftimfatima85@gmail.com" class="mobile-drawer__email">ftimfatima85@gmail.com</a>
     </div>
@@ -167,37 +170,41 @@
             <span class="cat-thumb__box"><img src="images/winter-snowglobe.svg" alt="All Cosmetics" /></span>
             <span>all gifts</span>
           </button>
-          <button class="cat-thumb" type="button" data-filter="under-30">
-            <span class="cat-thumb__box"><img src="images/lip-pen.svg" alt="Gifts Under $30" /></span>
-            <span>gifts under $30</span>
-          </button>
-          <button class="cat-thumb" type="button" data-filter="30-to-60">
-            <span class="cat-thumb__box"><img src="images/lip-combo-kit.svg" alt="Gifts $30 to $60" /></span>
-            <span>gifts $30 to $60</span>
-          </button>
           <button class="cat-thumb" type="button" data-filter="combos">
-            <span class="cat-thumb__box"><img src="images/lipstick-pink.jpg" alt="Lip Combos and Kits" /></span>
-            <span>lip combos</span>
-          </button>
-          <button class="cat-thumb" type="button" data-filter="contour-brushes">
-            <span class="cat-thumb__box"><img src="images/contour-stick.svg" alt="Contour and Brushes" /></span>
-            <span>contour &amp; brushes</span>
-          </button>
-          <button class="cat-thumb" type="button" data-filter="brushes">
-            <span class="cat-thumb__box"><img src="images/brushes-set.svg" alt="Pro Makeup Brushes" /></span>
-            <span>pro brushes</span>
-          </button>
-          <button class="cat-thumb" type="button" data-filter="lip-pens">
-            <span class="cat-thumb__box"><img src="images/lip-pen.svg" alt="Precision Lip Pens" /></span>
-            <span>lip pens</span>
+            <span class="cat-thumb__box"><img src="images/lip-combo-kit.svg" alt="Lip Kits and Combos" /></span>
+            <span>lip kits</span>
           </button>
           <button class="cat-thumb" type="button" data-filter="blush">
             <span class="cat-thumb__box"><img src="images/velvet-blush.svg" alt="Silk Velvet Blushes" /></span>
             <span>blushes</span>
           </button>
+          <button class="cat-thumb" type="button" data-filter="contour">
+            <span class="cat-thumb__box"><img src="images/contour-stick.svg" alt="Cream Contour" /></span>
+            <span>contour</span>
+          </button>
+          <button class="cat-thumb" type="button" data-filter="eyeliner">
+            <span class="cat-thumb__box"><img src="images/eyeliner-pen.svg" alt="Liquid Eyeliner" /></span>
+            <span>eyeliner</span>
+          </button>
+          <button class="cat-thumb" type="button" data-filter="eyeshadow">
+            <span class="cat-thumb__box"><img src="images/eyeshadow-palette.svg" alt="Pink Silk Eyeshadow" /></span>
+            <span>eyeshadow</span>
+          </button>
+          <button class="cat-thumb" type="button" data-filter="setting-spray">
+            <span class="cat-thumb__box"><img src="images/setting-spray.svg" alt="Winter Dew Setting Spray" /></span>
+            <span>setting spray</span>
+          </button>
           <button class="cat-thumb" type="button" data-filter="mascara">
             <span class="cat-thumb__box"><img src="images/volume-mascara.svg" alt="Lash Volume Mascara" /></span>
             <span>mascara</span>
+          </button>
+          <button class="cat-thumb" type="button" data-filter="brushes">
+            <span class="cat-thumb__box"><img src="images/brushes-set.svg" alt="Pro Makeup Brushes" /></span>
+            <span>brushes</span>
+          </button>
+          <button class="cat-thumb" type="button" data-filter="lip-pens">
+            <span class="cat-thumb__box"><img src="images/lip-pen.svg" alt="Precision Lip Pens" /></span>
+            <span>lip pens</span>
           </button>
           <button class="cat-thumb" type="button" data-filter="skin">
             <span class="cat-thumb__box"><img src="images/product-serum.jpg" alt="Skin Glow Sets" /></span>
@@ -213,7 +220,7 @@
         <div class="gift-toolbar">
           <div class="gift-toolbar__left">
             <h2 class="gift-heading">GIFT GUIDE</h2>
-            <span class="gift-count" id="giftCount">11 cosmetics</span>
+            <span class="gift-count" id="giftCount">14 cosmetics</span>
           </div>
 
           <div class="gift-toolbar__controls">
@@ -235,12 +242,15 @@
 
         <div class="filter-pills" id="filterPillsBar">
           <button class="filter-pill is-active" data-filter="all" type="button">all</button>
-          <button class="filter-pill" data-filter="combos" type="button">lip combos</button>
-          <button class="filter-pill" data-filter="lip-pens" type="button">lip pens</button>
-          <button class="filter-pill" data-filter="lipsticks" type="button">lipsticks</button>
+          <button class="filter-pill" data-filter="combos" type="button">lip kits</button>
           <button class="filter-pill" data-filter="blush" type="button">blushes</button>
+          <button class="filter-pill" data-filter="contour" type="button">contour</button>
+          <button class="filter-pill" data-filter="eyeliner" type="button">eyeliner</button>
+          <button class="filter-pill" data-filter="eyeshadow" type="button">eyeshadow</button>
+          <button class="filter-pill" data-filter="setting-spray" type="button">setting spray</button>
           <button class="filter-pill" data-filter="mascara" type="button">mascara</button>
-          <button class="filter-pill" data-filter="contour-brushes" type="button">contour &amp; brushes</button>
+          <button class="filter-pill" data-filter="brushes" type="button">brushes</button>
+          <button class="filter-pill" data-filter="lip-pens" type="button">lip pens</button>
           <button class="filter-pill" data-filter="skin" type="button">skin &amp; glow</button>
         </div>
 
@@ -260,42 +270,48 @@
 
         <div class="muses-grid">
           <article class="muse-card" data-reveal="up" data-delay="0">
-            <div class="muse-card__media">
+            <a href="product.html?id=matte-lip-kit" class="muse-card__media">
               <img src="images/woman-beauty.jpg" alt="Woman wearing Fatima Cosmetics Pink Silk Lip Kit" class="muse-card__img" />
               <span class="muse-tag">VELVET LIP KIT</span>
-            </div>
+            </a>
             <div class="muse-card__body">
               <div>
-                <h3>Amira &mdash; Frosted Pink Silk</h3>
+                <h3><a href="product.html?id=matte-lip-kit">Amira &mdash; Frosted Pink Silk</a></h3>
                 <p>Wearing <strong>Matte Lip Kit (Fatima Pink Rose)</strong> + <strong>Precision Pout Lip Pen</strong> for soft winter-feather lips.</p>
               </div>
-              <button class="btn btn--primary quick-add-muse" type="button"
-                data-id="muse-amira-combo"
-                data-name="Amira Pink Rose Lip Kit"
-                data-price="35"
-                data-image="images/woman-beauty.jpg">
-                shop her look &mdash; $35
-              </button>
+              <div class="card-btn-row">
+                <button class="btn btn--primary quick-add-muse" type="button"
+                  data-id="muse-amira-combo"
+                  data-name="Amira Pink Rose Lip Kit"
+                  data-price="35"
+                  data-image="images/woman-beauty.jpg">
+                  add look &mdash; $35
+                </button>
+                <a href="product.html?id=matte-lip-kit" class="btn btn--ghost">open look</a>
+              </div>
             </div>
           </article>
 
           <article class="muse-card" data-reveal="up" data-delay="140">
-            <div class="muse-card__media">
+            <a href="product.html?id=couture-velvet-lipstick" class="muse-card__media">
               <img src="images/woman-editorial-1.jpg" alt="Woman wearing Fatima Cosmetics Matte Crimson Lip Kit" class="muse-card__img" />
               <span class="muse-tag">MATTE LIP KIT</span>
-            </div>
+            </a>
             <div class="muse-card__body">
               <div>
-                <h3>Noor &mdash; Couture Ruby Matte</h3>
+                <h3><a href="product.html?id=couture-velvet-lipstick">Noor &mdash; Couture Ruby Matte</a></h3>
                 <p>Wearing <strong>Couture Velvet Lipstick (Ruby Cashmere)</strong> sculpted with <strong>Sculpting Cream Contour</strong>.</p>
               </div>
-              <button class="btn btn--primary quick-add-muse" type="button"
-                data-id="muse-noor-lipstick"
-                data-name="Noor Ruby Matte Lip Kit"
-                data-price="35"
-                data-image="images/woman-editorial-1.jpg">
-                shop her look &mdash; $35
-              </button>
+              <div class="card-btn-row">
+                <button class="btn btn--primary quick-add-muse" type="button"
+                  data-id="muse-noor-lipstick"
+                  data-name="Noor Ruby Matte Lip Kit"
+                  data-price="35"
+                  data-image="images/woman-editorial-1.jpg">
+                  add look &mdash; $35
+                </button>
+                <a href="product.html?id=couture-velvet-lipstick" class="btn btn--ghost">open look</a>
+              </div>
             </div>
           </article>
         </div>
@@ -450,76 +466,6 @@
     </div>
   </footer>
 
-  <!-- PRODUCT DETAIL MODAL (Shows Full Explaining Text, Price, Shades, & Back Packaging Flip) -->
-  <div class="modal-backdrop" id="productModalBackdrop"></div>
-  <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close Product Details">&times;</button>
-
-    <div class="product-modal__grid">
-      <div class="product-modal__media">
-        <div class="modal-flip-card" id="modalFlipCard">
-          <!-- Front Face -->
-          <div class="modal-flip-face modal-flip-face--front">
-            <img id="modalImage" src="images/lip-combo-kit.svg" alt="" />
-          </div>
-          <!-- Back Packaging Face with FATIMA COSMETICS Branding -->
-          <div class="modal-flip-face modal-flip-face--back">
-            <div class="pack-back-label">
-              <span class="pack-back-brand">FATIMA COSMETICS</span>
-              <span class="pack-back-sub">PINK SILK ATELIER &bull; WINTER EDITION</span>
-              <h4 id="modalBackTitle">Product Name</h4>
-              <p id="modalBackFormula">Vegan &bull; Cruelty-Free &bull; Dermatologist Tested</p>
-              <div class="pack-back-section">
-                <strong>HOW TO APPLY</strong>
-                <p id="modalBackHowTo"></p>
-              </div>
-              <div class="pack-back-section">
-                <strong>KEY INGREDIENTS</strong>
-                <p id="modalBackIngredients"></p>
-              </div>
-              <div class="pack-back-footer">
-                <span>NET WT. FULL SIZE</span>
-                <span>FTIMFATIMA85@GMAIL.COM</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <button class="modal-flip-btn" id="modalFlipBtn" type="button">
-          <span>&#8635;</span>
-          <span id="modalFlipBtnText">view back packaging (fatima cosmetics)</span>
-        </button>
-      </div>
-
-      <div class="product-modal__info">
-        <span class="modal-badge" id="modalBadge">NEW</span>
-        <div class="modal-rating" id="modalRating">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(24)</span></div>
-        <h3 class="modal-title" id="modalTitle">Product Title</h3>
-        <div class="modal-price" id="modalPrice">$35</div>
-
-        <p class="modal-desc" id="modalDesc"></p>
-
-        <div class="modal-highlights" id="modalHighlights"></div>
-
-        <div class="modal-shades-wrap">
-          <p class="modal-shade-label">Shade: <strong id="modalShadeName">Fatima Pink Rose</strong></p>
-          <div class="swatch-row" id="modalSwatches"></div>
-        </div>
-
-        <div class="modal-actions">
-          <div class="modal-qty">
-            <button type="button" id="modalQtyDec" aria-label="Decrease quantity">-</button>
-            <span id="modalQtyVal">1</span>
-            <button type="button" id="modalQtyInc" aria-label="Increase quantity">+</button>
-          </div>
-          <button type="button" class="btn btn--primary modal-add-btn" id="modalAddBtn">
-            add to bag &mdash; <span id="modalAddPrice">$35</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
@@ -561,6 +507,7 @@
   <!-- TOAST NOTIFICATION -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/catalog.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
